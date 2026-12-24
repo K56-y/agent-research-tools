@@ -1,0 +1,39 @@
+# Research tools for AI agents
+
+Check a crawler rule, find a company identifier or estimate a GPU budget. Each example runs without a wallet, account or API key. The two data lookups send a public example to a hosted service. The calculator runs locally.
+
+| Task | Try in a browser | Reusable instructions |
+|---|---|---|
+| Compare GPTBot and ClaudeBot access for a public path | [AI crawler checker](https://mcp-site-audit.qdtns53.workers.dev/check-gptbot-claudebot/?via=github) | [Crawler skill](skills/check-ai-crawlers/SKILL.md) |
+| Find a Japanese EDINET code or US SEC CIK | [Issuer lookup](https://mcp-company-intel.qdtns53.workers.dev/edinet-code-cik-lookup/?via=github) | [Company skill](skills/find-company-filings/SKILL.md) |
+| Compare coding API spend with renting a GPU | [GPU vs API calculator](https://ai-coding-cost.qdtns53.workers.dev/en/gpu-vs-api/?via=github) | [Budget skill](skills/compare-gpu-api-cost/SKILL.md) |
+
+## Run the examples
+
+With Node.js 22 or later, run these from a copy of this repository. No package install is needed.
+
+```sh
+node examples.mjs crawlers
+node examples.mjs issuer 7203
+node examples.mjs issuer AAPL
+node examples.mjs gpu 30 0.50 60 5
+```
+
+The GPU inputs are monthly API spend, hourly node cost, billable hours and monthly extras, all money in USD. In the example, renting costs $35, which is $5 more than the API. At the quoted rate the same $30 budget buys 50 hours after extras.
+
+A crawler result describes the site's published policy. It cannot prove a visit. For companies, confirm the legal name before using an identifier. The EDINET data is processed from [Japan's Financial Services Agency](https://disclosure2.edinet-fsa.go.jp/) and US data comes from [SEC EDGAR](https://www.sec.gov/edgar/search/).
+
+## Connect via MCP
+
+Use Streamable HTTP. The following endpoints support read-only tools. Start with the free calls.
+
+| Server URL | Free tool | Example arguments |
+|---|---|---|
+| https://mcp-site-audit.qdtns53.workers.dev/mcp | `quick_ai_bot_check` | `{"url":"https://example.com/"}` |
+| https://mcp-company-intel.qdtns53.workers.dev/mcp | `resolve_company` | `{"q":"7203"}` |
+
+Review the relevant SKILL.md before copying its directory to a compatible agent's skills folder. Each skill can also be read as a plain checklist.
+
+## Costs and disclosure
+
+I operate the linked services. Optional detailed reports use x402 on Base and cost 0.01–0.03 USDC per request. Inspect the quote and authorize each purchase separately. The example script cannot sign or pay. The hosted calculator includes a labeled GPU rental referral link that may earn me a commission.
