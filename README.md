@@ -40,6 +40,12 @@ For Codex CLI, for example, run `codex mcp add company-intel --url https://mcp-c
 
 I earn USDC from paid calls. The [unsigned quote example](x402-quotes/) checks prices without authorizing a payment. Use a separate x402-capable client and approve the amount and recipient before paying.
 
+## Use in Claude without a terminal
+
+[Choose one of seven skill ZIPs and review checksums](https://github.com/K56-y/agent-research-tools/releases/tag/skills-v1.0.0) · [Free examples](https://x402-hub.qdtns53.workers.dev/en/research-tools/?via=github)
+
+Use [Upload a skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude) if enabled in your workspace. Select one skill ZIP, still compressed. Skip the automatic source archives. Hosted lookups need network access.
+
 ## Install in Claude Code
 
 Add the [K56-y community marketplace](https://github.com/K56-y/agent-research-tools) once, then install only the plugin you want.
