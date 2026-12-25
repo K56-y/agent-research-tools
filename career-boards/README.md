@@ -15,6 +15,9 @@ We queried the public feeds using our local parser. Personio uses the English XM
 1. For a free manual check, open any employer link above. For a programmatic check, review [the three-board input](input.json).
 2. Open [our paid Apify Jobs Scraper](https://apify.com/k56-y/ats-jobs-hiring-signals). Replace the entire JSON input with the example. To track another employer, replace a board ID with a supported public careers URL. Keep company mode for one summary per board.
 3. Check the current charges and set a spending limit before running. On the Apify Free tier, three company results at the observed rate of $0.005 each cost $0.015 plus any start or platform charges. We earn from paid usage. The result limit does not cap total spend.
-4. Export CSV. Compare each board's openJobs against listings in the snapshot. Match by platform and company slug. Treat a missing board as unknown. A drop in postings alone does not prove a hire.
+4. Export the dataset as a JSON array. Open the [free comparison tool](https://x402-hub.qdtns53.workers.dev/en/ai-hiring-tracker/?via=github#changes), leave Previous JSON empty and select your export under Newer JSON. Download the change report as CSV. Files stay in your browser.
+5. Save your JSON. Next time, select it as Previous JSON to measure changes since your own run. Only matching boards with newer timestamps count. Missing boards remain unknown. A drop in postings alone does not prove a hire.
+
+The [downloadable baseline](https://x402-hub.qdtns53.workers.dev/hiring-baseline.json) includes the three boards above and 16 other employers. Comparing only these three should show 16 absent boards. No refresh or account is needed to try the fictional example.
 
 For other platforms, see [the Greenhouse, Lever and Ashby sample](../skills/compare-ai-hiring/).
