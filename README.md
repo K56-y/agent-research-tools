@@ -1,9 +1,10 @@
 # Research tools for AI agents
 
-Check a crawler rule, find a company identifier or estimate a GPU budget. Each example runs without a wallet, account or API key. The two data lookups send a public example to a hosted service. The calculator runs locally.
+Compare hiring at AI companies, check a crawler rule, find company identifiers or estimate inference costs. The starter examples run without a wallet, account or API key. The two data lookups send a public example to a hosted service. The calculator runs locally.
 
 | Task | Try in a browser | Reusable instructions |
 |---|---|---|
+| Compare 4,146 job listings across 16 employers (2026-12-25) | [Free CSV and board selector](https://x402-hub.qdtns53.workers.dev/en/ai-hiring-tracker/?via=github) | [Offline hiring skill](skills/compare-ai-hiring/SKILL.md) |
 | Compare GPTBot and ClaudeBot access for a public path | [AI crawler checker](https://mcp-site-audit.qdtns53.workers.dev/check-gptbot-claudebot/?via=github) | [Crawler skill](skills/check-ai-crawlers/SKILL.md) |
 | Find a Japanese EDINET code or US SEC CIK | [Issuer lookup](https://mcp-company-intel.qdtns53.workers.dev/edinet-code-cik-lookup/?via=github) | [Company skill](skills/find-company-filings/SKILL.md) |
 | Compare coding API spend with renting a GPU | [GPU vs API calculator](https://ai-coding-cost.qdtns53.workers.dev/en/gpu-vs-api/?via=github) | [Budget skill](skills/compare-gpu-api-cost/SKILL.md) |
