@@ -4,6 +4,7 @@ Compare hiring at AI companies, check a crawler rule, find company identifiers o
 
 | Task | Try in a browser | Reusable instructions |
 |---|---|---|
+| Export npm license labels to CSV and find gaps in a lockfile | [Local browser checker](https://mcp-oss-audit.qdtns53.workers.dev/npm-license-checker/?via=github) | [Offline Node CLI and skill](skills/inventory-npm-licenses/SKILL.md) |
 | Compare 4,146 job listings across 16 employers (2026-12-25) | [Free CSV and board selector](https://x402-hub.qdtns53.workers.dev/en/ai-hiring-tracker/?via=github) | [Offline hiring skill](skills/compare-ai-hiring/SKILL.md) |
 | Compare GPTBot and ClaudeBot access for a public path | [AI crawler checker](https://mcp-site-audit.qdtns53.workers.dev/check-gptbot-claudebot/?via=github) | [Crawler skill](skills/check-ai-crawlers/SKILL.md) |
 | Find a Japanese EDINET code or US SEC CIK | [Issuer lookup](https://mcp-company-intel.qdtns53.workers.dev/edinet-code-cik-lookup/?via=github) | [Company skill](skills/find-company-filings/SKILL.md) |
@@ -32,6 +33,7 @@ Use Streamable HTTP. The following endpoints support read-only tools. Start with
 
 | Server URL | Free tool | Example arguments |
 |---|---|---|
+| https://mcp-oss-audit.qdtns53.workers.dev/mcp | `quick_vuln_check` | `{"ecosystem":"npm","name":"react","version":"18.3.1"}` |
 | https://mcp-site-audit.qdtns53.workers.dev/mcp | `quick_ai_bot_check` | `{"url":"https://example.com/"}` |
 | https://mcp-company-intel.qdtns53.workers.dev/mcp | `resolve_company` | `{"q":"7203"}` |
 
