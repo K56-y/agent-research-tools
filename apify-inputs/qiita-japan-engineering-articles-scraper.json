@@ -1,0 +1,9 @@
+{
+  "mode": "tag",
+  "tags": [
+    "Python"
+  ],
+  "includeDetails": false,
+  "includeBody": false,
+  "maxItems": 3
+}

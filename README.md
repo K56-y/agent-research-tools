@@ -2,6 +2,8 @@
 
 Compare hiring at AI companies, check a crawler rule, find company identifiers or estimate inference costs. The starter examples run without a wallet, account or API key. The two data lookups send a public example to a hosted service. The calculator runs locally.
 
+[Compare nine paid Apify tools and download sample inputs](apify-inputs/) · Includes startup fees and three-result estimates.
+
 | Task | Try in a browser | Reusable instructions |
 |---|---|---|
 | Export npm license labels to CSV and find gaps in a lockfile | [Local browser checker](https://mcp-oss-audit.qdtns53.workers.dev/npm-license-checker/?via=github) | [Offline Node CLI and skill](skills/inventory-npm-licenses/SKILL.md) |

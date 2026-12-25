@@ -1,0 +1,9 @@
+{
+  "mode": "topic",
+  "topics": [
+    "react"
+  ],
+  "includeDetails": false,
+  "includeFullText": false,
+  "maxItems": 3
+}

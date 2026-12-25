@@ -1,0 +1,9 @@
+{
+  "queries": [
+    "大規模言語モデル"
+  ],
+  "resourceType": "articles",
+  "sortBy": "newest",
+  "includeAbstracts": false,
+  "maxItems": 3
+}
