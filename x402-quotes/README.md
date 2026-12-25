@@ -1,5 +1,7 @@
 # Preview an x402 MCP price without a wallet
 
+[Use six ready-to-copy Coinbase Wallet MCP prompts](wallet-mcp.md) or generate one offline with your own public query.
+
 Run one live quote with the official [x402 MCP client](https://github.com/x402-foundation/x402/blob/main/specs/transports-v2/mcp.md). This example has no signer and disables automatic payments. I operate the four services and earn USDC from successful paid calls. Quotes are free.
 
 From this directory with Node.js 22 or newer:

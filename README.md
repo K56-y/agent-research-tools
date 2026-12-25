@@ -1,6 +1,8 @@
 # Research tools for AI agents
 
 Compare hiring at AI companies, check a crawler rule, find company identifiers or estimate inference costs. The starter examples run without a wallet, account or API key. The two data lookups send a public example to a hosted service. The calculator runs locally.
+[Check a live report price with Coinbase Wallet MCP](x402-quotes/wallet-mcp.md) · Six copyable prompts for domains, company filings, package health and site audits. Quotes are free. I earn USDC on paid reports.
+
 
 [Compare nine paid Apify tools and download sample inputs](apify-inputs/) · Includes startup fees and three-result estimates.
 
