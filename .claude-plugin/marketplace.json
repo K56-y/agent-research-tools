@@ -1,0 +1,32 @@
+{
+  "name": "k56-research",
+  "owner": {
+    "name": "K56-y"
+  },
+  "plugins": [
+    {
+      "name": "startup-domains",
+      "description": "Generate 12 domain ideas for a public name and check one .com free. Optional bulk checks via x402.",
+      "source": {
+        "source": "github",
+        "repo": "K56-y/domain-availability-skill"
+      }
+    },
+    {
+      "name": "gpu-quotes",
+      "description": "Compare cloud GPU quotes with storage, transfer and idle time.",
+      "source": {
+        "source": "github",
+        "repo": "K56-y/gpu-rental-estimator"
+      }
+    },
+    {
+      "name": "research-kit",
+      "description": "Compare hiring snapshots, check crawler rules, find EDINET or SEC IDs, inventory npm licenses and estimate AI costs.",
+      "source": "./"
+    }
+  ],
+  "metadata": {
+    "description": "Tools for domain research, GPU quotes, company filings and AI operating costs."
+  }
+}

@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: check-ai-crawlers
 description: Check robots.txt rules for eight AI bots on a public URL. Compare crawler access by path and inspect llms.txt before requesting a full audit.
 ---

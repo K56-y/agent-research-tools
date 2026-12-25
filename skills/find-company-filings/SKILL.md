@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: find-company-filings
 description: Look up a Japanese stock code or US ticker, resolve the issuer and use its EDINET code or CIK to request filings through MCP or HTTP.
 ---

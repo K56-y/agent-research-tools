@@ -14,6 +14,24 @@ Compare hiring at AI companies, check a crawler rule, find company identifiers o
 | Calculate the monthly cost of LLM input and output tokens and the GPU hours that fit the same budget. | [Calculator](https://ai-api-cost.qdtns53.workers.dev/en/llm-api-vs-gpu/?via=github) | [Instructions](skills/price-llm-inference/SKILL.md) |
 | Estimate agent profit per task, monthly break-even volume and affordable x402 tool calls. | [Calculator](https://x402-hub.qdtns53.workers.dev/en/agent-profit-calculator/?via=github) | [Instructions](skills/estimate-agent-profit/SKILL.md) |
 
+## Install in Claude Code
+
+Add the [K56-y community marketplace](https://github.com/K56-y/agent-research-tools) once, then install only the plugin you want.
+
+```text
+/plugin marketplace add K56-y/agent-research-tools
+/plugin install research-kit@k56-research
+```
+
+Start a new session and try `/research-kit:find-company-filings Resolve 7203 to an EDINET code, free lookup only`. No wallet or API key is bundled. No hooks or background jobs run on installation. Only use public names, URLs or tickers for hosted lookups. Paid reports require a separate wallet and explicit approval. Some linked pages contain disclosed affiliate links.
+
+| Plugin | Available skills |
+|---|---|
+| [startup-domains](https://github.com/K56-y/domain-availability-skill) | `/startup-domains:domain-availability` |
+| [gpu-quotes](https://github.com/K56-y/gpu-rental-estimator) | `/gpu-quotes:gpu-rental-cost` |
+| [research-kit](https://github.com/K56-y/agent-research-tools) | `/research-kit:check-ai-crawlers`, `/research-kit:compare-ai-hiring`, `/research-kit:compare-gpu-api-cost`, `/research-kit:estimate-agent-profit`, `/research-kit:find-company-filings`, `/research-kit:inventory-npm-licenses`, `/research-kit:price-llm-inference` |
+
+
 ## Run the examples
 
 With Node.js 22 or later, run these from a copy of this repository. No package install is needed.
