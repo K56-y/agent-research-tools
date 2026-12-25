@@ -19,6 +19,21 @@ Compare hiring at AI companies, check a crawler rule, find company identifiers o
 | Calculate the monthly cost of LLM input and output tokens and the GPU hours that fit the same budget. | [Calculator](https://ai-api-cost.qdtns53.workers.dev/en/llm-api-vs-gpu/?via=github) | [Instructions](skills/price-llm-inference/SKILL.md) |
 | Estimate agent profit per task, monthly break-even volume and affordable x402 tool calls. | [Calculator](https://x402-hub.qdtns53.workers.dev/en/agent-profit-calculator/?via=github) | [Instructions](skills/estimate-agent-profit/SKILL.md) |
 
+## Try one hosted MCP tool for free
+
+I operate these four remote servers. Each link opens a VS Code configuration for review. Check the URL and permissions first. Use public inputs only. The setup contains no local commands, credentials or wallet.
+
+| Task | Setup | Ask for this free tool and input only |
+|---|---|---|
+| [Domain DNS](https://mcp-domain-intel.qdtns53.workers.dev/) | [Review in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522domain-intel%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp-domain-intel.qdtns53.workers.dev%252Fmcp%2522%257D) | `quick_dns_check` · `{"domain": "example.com"}` |
+| [Company identifiers](https://mcp-company-intel.qdtns53.workers.dev/) | [Review in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522company-intel%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp-company-intel.qdtns53.workers.dev%252Fmcp%2522%257D) | `resolve_company` · `{"q": "AAPL"}` |
+| [AI crawler rules](https://mcp-site-audit.qdtns53.workers.dev/) | [Review in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522site-audit%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp-site-audit.qdtns53.workers.dev%252Fmcp%2522%257D) | `quick_ai_bot_check` · `{"url": "https://example.com"}` |
+| [Public package advisories](https://mcp-oss-audit.qdtns53.workers.dev/) | [Review in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522oss-audit%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp-oss-audit.qdtns53.workers.dev%252Fmcp%2522%257D) | `quick_vuln_check` · `{"ecosystem": "npm", "name": "lodash", "version": "4.17.21"}` |
+
+For Codex CLI, for example, run `codex mcp add company-intel --url https://mcp-company-intel.qdtns53.workers.dev/mcp`. Ask it to resolve AAPL and stop there. Each linked site also shows Claude Code setup.
+
+I earn USDC from paid calls. The [unsigned quote example](x402-quotes/) checks prices without authorizing a payment. Use a separate x402-capable client and approve the amount and recipient before paying.
+
 ## Install in Claude Code
 
 Add the [K56-y community marketplace](https://github.com/K56-y/agent-research-tools) once, then install only the plugin you want.
