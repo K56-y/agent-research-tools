@@ -2,6 +2,12 @@
 
 Use a single Apify MCP connection to search five Japanese sources. For example, a market analyst looking at energy efficiency can search for open grants using **省エネ**, then look for company announcements using the same term. A grant listing describes funding availability. It does not establish that a company received funding.
 
+## Track Japanese grant deadlines
+
+[Open the free deadline calendar](https://x402-hub.qdtns53.workers.dev/en/jgrants-calendar/?via=github). Choose energy efficiency, equipment investment or business formation. Copy the official API response into the converter and review the dates in Japan Standard Time. Download the ICS file for a one-time calendar import. Verify each program’s current cutoff on its official page.
+
+For several topics, the [paid J-Grants Actor](https://apify.com/k56-y/jgrants-japan-subsidies-scraper) can combine keyword results and retrieve details. Review pricing before running. Export its dataset as a JSON array and choose it in the same converter. Duplicate ID and deadline pairs are skipped within each file.
+
 ## Import Japanese references into Zotero
 
 [Try the free CiNii to RIS converter](https://x402-hub.qdtns53.workers.dev/en/cinii-to-ris/). The editable sample is fictional and works without an account. For a live literature search, review the paid CiNii Actor below, export its dataset as a JSON array and load the file in the converter. Articles, books and dissertations are supported. Review names and dates after import. Raw CiNii JSON-LD is a different format.
