@@ -1,0 +1,9 @@
+{
+  "companies": [
+    "recruitee:bunq",
+    "personio:personio",
+    "workable:huggingface"
+  ],
+  "outputMode": "companies",
+  "maxItems": 3
+}
