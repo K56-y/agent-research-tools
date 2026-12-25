@@ -2,6 +2,12 @@
 
 Find what Japanese developers are writing about a framework, then compare the topics they mention alongside it. [Two MCP inputs](examples.json) search for React on Qiita and Zenn. You can also run the offline comparison on existing JSON exports without an Apify account.
 
+## Try a React comparison in your browser
+
+[Inspect the 20 source links and compare your own exports](https://x402-hub.qdtns53.workers.dev/en/qiita-vs-zenn/?via=github). The December 25, 2026 sample includes the TypeScript tag on three of ten Qiita articles and four of ten Zenn articles. Counts reflect a single snapshot. The comparison keeps spelling variants such as `next.js` and `nextjs` separate.
+
+To repeat the comparison, export each dataset as a JSON array. Choose the Qiita file first and Zenn second. The browser reads the files locally. To see all tags instead of the ten most frequent ones, use the command below.
+
 ## What does a small search cost?
 
 We publish both paid Actors. These estimates use the Apify Free plan event prices checked on 2026-12-25, with one start event and three returned articles per source.

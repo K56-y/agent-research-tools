@@ -8,7 +8,7 @@ Compare hiring at AI companies, check a crawler rule, find company identifiers o
 |---|---|---|
 | Import Japanese grant deadlines into a calendar | [Free J-Grants JSON to ICS](https://x402-hub.qdtns53.workers.dev/en/jgrants-calendar/?via=github) | [Search across Japanese funding topics](japan-research/#track-japanese-grant-deadlines) |
 | Preview x402 batch settlement for nine Apify Actors | [Unsigned requests and deposit terms](https://x402-hub.qdtns53.workers.dev/en/apify-x402/) | [Node.js quote reader](apify-inputs/#preview-an-apify-x402-quote-without-a-wallet) |
-| Compare Japanese developer articles about React | [Qiita and Zenn MCP setup](japan-developer-trends/) | [Offline JSON comparison](japan-developer-trends/compare.mjs) |
+| Compare Japanese developer articles about React | [Explore 20 React articles](https://x402-hub.qdtns53.workers.dev/en/qiita-vs-zenn/?via=github) | [MCP setup and offline comparison](japan-developer-trends/) |
 | Export npm license labels to CSV and find gaps in a lockfile | [Local browser checker](https://mcp-oss-audit.qdtns53.workers.dev/npm-license-checker/?via=github) | [Offline Node CLI and skill](skills/inventory-npm-licenses/SKILL.md) |
 | Compare 95 listings from Recruitee, Personio and Workable | [Free CSV](career-boards/2026-12-25.csv) | [Refresh three boards with Apify (paid)](career-boards/) |
 | Find remote AI jobs and compare Tokyo, London, infrastructure, research and sales listings | [Seven filters, 16 employers](https://x402-hub.qdtns53.workers.dev/en/ai-hiring-tracker/?via=github) | [Segment CSV](skills/compare-ai-hiring/segments-2026-12-25.csv) |
