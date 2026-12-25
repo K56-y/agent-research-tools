@@ -1,5 +1,7 @@
 # Compare Recruitee, Personio and Workable jobs in one CSV
 
+[Convert your own hiring URLs to Apify JSON](https://x402-hub.qdtns53.workers.dev/en/ai-hiring-tracker/?via=github#custom-boards). Choose **Try three example URLs** to reproduce this shortlist or paste public career homepages from Recruitee, Personio (.de), Workable, Greenhouse, Lever or Ashby. The converter runs locally and shows a result fee estimate. It does not check whether the boards are active. We earn from paid runs. Review the current Apify pricing and set a spending limit before running.
+
 On December 25, 2026, three public employer feeds returned **95 job listings**. Download the [free CSV](2026-12-25.csv) to compare the boards without an account. The file records one row per employer with a UTC timestamp.
 
 | Employer | Platform | Open listings | Remote flags |

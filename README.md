@@ -1,8 +1,8 @@
 # Research tools for AI agents
 
 Compare hiring at AI companies, check a crawler rule, find company identifiers or estimate inference costs. The starter examples run without a wallet, account or API key. The two data lookups send a public example to a hosted service. The calculator runs locally.
-[Check a live report price with Coinbase Wallet MCP](x402-quotes/wallet-mcp.md) · Six copyable prompts for domains, company filings, package health and site audits. Quotes are free. I earn USDC on paid reports.
 
+[Check a live report price with Coinbase Wallet MCP](x402-quotes/wallet-mcp.md) · Six copyable prompts for domains, company filings, package health and site audits. Quotes are free. I earn USDC on paid reports.
 
 [Compare nine paid Apify tools and download sample inputs](apify-inputs/) · Includes startup fees and three-result estimates.
 
@@ -13,6 +13,7 @@ Compare hiring at AI companies, check a crawler rule, find company identifiers o
 | Preview x402 batch settlement for nine Apify Actors | [Unsigned requests and deposit terms](https://x402-hub.qdtns53.workers.dev/en/apify-x402/) | [Node.js quote reader](apify-inputs/#preview-an-apify-x402-quote-without-a-wallet) |
 | Compare Japanese developer articles about React | [Explore 20 React articles](https://x402-hub.qdtns53.workers.dev/en/qiita-vs-zenn/?via=github) | [MCP setup and offline comparison](japan-developer-trends/) |
 | Export npm license labels to CSV and find gaps in a lockfile | [Local browser checker](https://mcp-oss-audit.qdtns53.workers.dev/npm-license-checker/?via=github) | [Offline Node CLI and skill](skills/inventory-npm-licenses/SKILL.md) |
+| Turn public hiring URLs into one Apify input for six ATS platforms | [Free URL converter and cost estimate](https://x402-hub.qdtns53.workers.dev/en/ai-hiring-tracker/?via=github#custom-boards) | [Example URLs and export workflow](career-boards/) |
 | Compare 95 listings from Recruitee, Personio and Workable | [Free CSV](career-boards/2026-12-25.csv) | [Refresh three boards with Apify (paid)](career-boards/) |
 | Find remote AI jobs and compare Tokyo, London, infrastructure, research and sales listings | [Seven filters, 16 employers](https://x402-hub.qdtns53.workers.dev/en/ai-hiring-tracker/?via=github) | [Segment CSV](skills/compare-ai-hiring/segments-2026-12-25.csv) |
 | Measure net listing changes between two company exports | [Free local comparison and CSV export](https://x402-hub.qdtns53.workers.dev/en/ai-hiring-tracker/?via=github#changes) | [Baseline JSON, 16 employers (2026-12-25 UTC)](skills/compare-ai-hiring/baseline-2026-12-25.json) |
