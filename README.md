@@ -7,6 +7,8 @@ Check a crawler rule, find a company identifier or estimate a GPU budget. Each e
 | Compare GPTBot and ClaudeBot access for a public path | [AI crawler checker](https://mcp-site-audit.qdtns53.workers.dev/check-gptbot-claudebot/?via=github) | [Crawler skill](skills/check-ai-crawlers/SKILL.md) |
 | Find a Japanese EDINET code or US SEC CIK | [Issuer lookup](https://mcp-company-intel.qdtns53.workers.dev/edinet-code-cik-lookup/?via=github) | [Company skill](skills/find-company-filings/SKILL.md) |
 | Compare coding API spend with renting a GPU | [GPU vs API calculator](https://ai-coding-cost.qdtns53.workers.dev/en/gpu-vs-api/?via=github) | [Budget skill](skills/compare-gpu-api-cost/SKILL.md) |
+| Calculate the monthly cost of LLM input and output tokens and the GPU hours that fit the same budget. | [Calculator](https://ai-api-cost.qdtns53.workers.dev/en/llm-api-vs-gpu/?via=github) | [Instructions](skills/price-llm-inference/SKILL.md) |
+| Estimate agent profit per task, monthly break-even volume and affordable x402 tool calls. | [Calculator](https://x402-hub.qdtns53.workers.dev/en/agent-profit-calculator/?via=github) | [Instructions](skills/estimate-agent-profit/SKILL.md) |
 
 ## Run the examples
 
