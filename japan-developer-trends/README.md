@@ -15,6 +15,8 @@ Together these events cost an estimated $0.01660. Confirm current pricing and se
 
 ## Connect with an MCP client
 
+Search the MCP Registry for `japan-developer-trends` or open the [published registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.K56-y%2Fjapan-developer-trends/versions/latest). The exact server name is `io.github.K56-y/japan-developer-trends`.
+
 1. Use [Apify's setup instructions](https://docs.apify.com/mcp) for Streamable HTTP and the URL in [server.json](server.json). This is an independent integration using our two Actors on Apify's hosted server.
 2. Put your Apify token in the client's protected Bearer authentication field. Never include it in chat, URLs, exported data or source control.
 3. Review the tool list. Apify also provides tools for run status, dataset and key-value retrieval, and cancellation. Limit access to the jobs and records you intend to use.
