@@ -35,6 +35,8 @@ A crawler result describes the site's published policy. It cannot prove a visit.
 
 ## Connect via MCP
 
+[Preview a live x402 quote without connecting a wallet](x402-quotes/). Inspect prices for ten tools before deciding whether to buy a report.
+
 Use Streamable HTTP. The following endpoints support read-only tools. Start with the free calls.
 
 | Server URL | Free tool | Example arguments |
@@ -47,4 +49,4 @@ Review the relevant SKILL.md before copying its directory to a compatible agent'
 
 ## Costs and disclosure
 
-I operate the linked services. Optional detailed reports use x402 on Base and cost 0.01–0.03 USDC per request. Inspect the quote and authorize each purchase separately. The example script cannot sign or pay. The hosted calculator includes a labeled GPU rental referral link that may earn me a commission.
+I operate the linked services. Optional detailed reports use x402 on Base and cost 0.01–0.05 USDC per request. Inspect the quote and authorize each purchase separately. The example script cannot sign or pay. The hosted calculator includes a labeled GPU rental referral link that may earn me a commission.

@@ -1,0 +1,22 @@
+# Preview an x402 MCP price without a wallet
+
+Run one live quote with the official [x402 MCP client](https://github.com/x402-foundation/x402/blob/main/specs/transports-v2/mcp.md). This example has no signer and disables automatic payments. I operate the four services and earn USDC from successful paid calls. Quotes are free.
+
+From this directory with Node.js 22 or newer:
+
+```sh
+npm ci --ignore-scripts
+node quote.mjs
+node quote.mjs get_domain_profile
+```
+
+The first Node command lists ten tools offline. The second sends a public example domain and displays the current recipient and quoted price. It expects 0.01 USDC on Base. The script stops on a mismatch. It checks the recipient against the same service's public card, which cannot independently prove ownership.
+
+| Task | Example tool | Price per call | MCP URL |
+|---|---|---:|---|
+| Review one domain's registration | get_domain_profile | 0.01 USDC | https://mcp-domain-intel.qdtns53.workers.dev/mcp |
+| Find official filings | get_company_filings | 0.02 USDC | https://mcp-company-intel.qdtns53.workers.dev/mcp |
+| Check one package | audit_package_health | 0.01 USDC | https://mcp-oss-audit.qdtns53.workers.dev/mcp |
+| Review a site's AI readiness | audit_site_ai_readiness | 0.02 USDC | https://mcp-site-audit.qdtns53.workers.dev/mcp |
+
+For a paid result, use your own x402-compatible MCP client with the matching URL. Review the tool arguments, fresh quote and recipient. Require explicit approval before signing. The tool accepts a v2 payment object or a Cloudflare Agents Base64 string. If a response is lost, check the transaction status before retrying. Keep wallet credentials out of this project.

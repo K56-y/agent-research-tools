@@ -1,0 +1,9 @@
+{
+  "name": "research-tool-quotes",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@x402/mcp": "2.35.0"
+  }
+}
