@@ -19,4 +19,19 @@ The first Node command lists ten tools offline. The second sends a public exampl
 | Check one package | audit_package_health | 0.01 USDC | https://mcp-oss-audit.qdtns53.workers.dev/mcp |
 | Review a site's AI readiness | audit_site_ai_readiness | 0.02 USDC | https://mcp-site-audit.qdtns53.workers.dev/mcp |
 
+## Inspect the HTTP APIs with AgentCash
+
+Use [AgentCash discovery](https://agentcash.dev/docs/tools/discover-api-endpoints) to see individual paths, prices and example queries. Choose one origin. The discovery commands below read the published specifications without signing or buying a report.
+
+```sh
+npx agentcash@0.17.1 discover https://mcp-domain-intel.qdtns53.workers.dev --include-guidance
+npx agentcash@0.17.1 discover https://mcp-company-intel.qdtns53.workers.dev --include-guidance
+npx agentcash@0.17.1 discover https://mcp-oss-audit.qdtns53.workers.dev --include-guidance
+npx agentcash@0.17.1 discover https://mcp-site-audit.qdtns53.workers.dev --include-guidance
+```
+
+For example, compare the free domain ideas endpoint with the 0.05 USDC availability check. The free route suggests names. The paid route checks twelve candidates and returns any standard registration and renewal prices. It does not buy a domain. Always confirm the live price before calling a paid endpoint. AgentCash fetch can pay automatically.
+
+## Request a report
+
 For a paid result, use your own x402-compatible MCP client with the matching URL. Review the tool arguments, fresh quote and recipient. Require explicit approval before signing. The tool accepts a v2 payment object or a Cloudflare Agents Base64 string. If a response is lost, check the transaction status before retrying. Keep wallet credentials out of this project.
