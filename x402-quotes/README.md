@@ -35,3 +35,9 @@ For example, compare the free domain ideas endpoint with the 0.05 USDC availabil
 ## Request a report
 
 For a paid result, use your own x402-compatible MCP client with the matching URL. Review the tool arguments, fresh quote and recipient. Require explicit approval before signing. The tool accepts a v2 payment object or a Cloudflare Agents Base64 string. If a response is lost, check the transaction status before retrying. Keep wallet credentials out of this project.
+
+## Bulk domain expiry
+
+Run `node quote.mjs check_domain_renewals` here to check the price without paying. A live lookup costs 0.05 USDC on Base for 2–10 distinct registered domains. For 2–4 names, separate 0.01 USDC profiles cost less. Use only names you manage.
+
+[Try a free calendar and CSV example](https://mcp-domain-intel.qdtns53.workers.dev/renewals?via=docs#expiry-export) before buying. If you already have a successful API response, save the report object containing `tool` and `items` as JSON and open it in the converter. It runs locally. The calendar requests a reminder 30 days ahead of registry expiry. Verify alerts after importing and confirm billing dates with your registrar.

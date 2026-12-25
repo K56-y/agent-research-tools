@@ -6,6 +6,7 @@ Compare hiring at AI companies, check a crawler rule, find company identifiers o
 
 | Task | Try in a browser | Reusable instructions |
 |---|---|---|
+| Turn domain expirations into calendar reminders and CSV | [Try two example dates for free](https://mcp-domain-intel.qdtns53.workers.dev/renewals?via=docs#expiry-export) | [Get an unsigned batch quote](x402-quotes/#bulk-domain-expiry) |
 | Import Japanese grant deadlines into a calendar | [Free J-Grants JSON to ICS](https://x402-hub.qdtns53.workers.dev/en/jgrants-calendar/?via=github) | [Search across Japanese funding topics](japan-research/#track-japanese-grant-deadlines) |
 | Preview x402 batch settlement for nine Apify Actors | [Unsigned requests and deposit terms](https://x402-hub.qdtns53.workers.dev/en/apify-x402/) | [Node.js quote reader](apify-inputs/#preview-an-apify-x402-quote-without-a-wallet) |
 | Compare Japanese developer articles about React | [Explore 20 React articles](https://x402-hub.qdtns53.workers.dev/en/qiita-vs-zenn/?via=github) | [MCP setup and offline comparison](japan-developer-trends/) |
