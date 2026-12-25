@@ -1,0 +1,7 @@
+[
+  {"name":"k56-y--prtimes-japan-press-release-scraper","arguments":{"mode":"search","keywords":["資金調達"],"includeFullBody":false,"maxItems":3}},
+  {"name":"k56-y--jgrants-japan-subsidies-scraper","arguments":{"mode":"search","keywords":["省エネ"],"onlyOpen":true,"includeDetails":false,"maxItems":3}},
+  {"name":"k56-y--egov-japan-laws-api","arguments":{"mode":"search","lawTitles":["個人情報の保護に関する法律"],"includeFullText":false,"maxItems":3}},
+  {"name":"k56-y--kokkai-japan-diet-proceedings-api","arguments":{"keywords":["人工知能"],"maxItems":3}},
+  {"name":"k56-y--cinii-japan-research-papers-api","arguments":{"queries":["機械学習"],"resourceType":"articles","maxItems":3}}
+]

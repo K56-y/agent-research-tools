@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.K56-y/japan-research",
+  "title": "Japan Research via Apify",
+  "description": "Search Japanese press releases, subsidies, laws, Diet minutes and academic papers. Paid Apify runs.",
+  "version": "1.0.0",
+  "websiteUrl": "https://github.com/K56-y/agent-research-tools/tree/main/japan-research",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=k56-y/prtimes-japan-press-release-scraper,k56-y/jgrants-japan-subsidies-scraper,k56-y/egov-japan-laws-api,k56-y/kokkai-japan-diet-proceedings-api,k56-y/cinii-japan-research-papers-api",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token as a Bearer token (get it at https://console.apify.com/settings/integrations). Runs are billed to your Apify account.",
+          "value": "Bearer {apify_token}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "apify_token": {
+              "description": "Your Apify API token",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -28,6 +28,10 @@ The GPU inputs are monthly API spend, hourly node cost, billable hours and month
 
 A crawler result describes the site's published policy. It cannot prove a visit. For companies, confirm the legal name before using an identifier. The EDINET data is processed from [Japan's Financial Services Agency](https://disclosure2.edinet-fsa.go.jp/) and US data comes from [SEC EDGAR](https://www.sec.gov/edgar/search/).
 
+## Japan research via Apify (paid)
+
+[Search Japanese business announcements, public grants, laws, parliamentary records and papers](japan-research/) with five example queries. Apify handles authentication and billing. Each example limits results to three.
+
 ## Connect via MCP
 
 Use Streamable HTTP. The following endpoints support read-only tools. Start with the free calls.
