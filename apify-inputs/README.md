@@ -16,6 +16,10 @@ The estimates below use Apify Free plan event rates checked on 2026-12-25. Each 
 | [JMA · earthquake bulletins](https://apify.com/k56-y/jma-japan-weather-earthquake-alerts) | [JSON](jma-japan-weather-earthquake-alerts.json) | $0.0020 | $0.00605 |
 | [Recruitee, Personio and Workable · three company summaries](https://apify.com/k56-y/ats-jobs-hiring-signals) | [JSON](ats-jobs-hiring-signals.json) | $0.0050 | $0.01505 |
 
+## Need topic labels for a comparison?
+
+The Qiita and Zenn examples above read listings with `includeDetails: false`. Zenn topic labels require detail requests and some Qiita feeds omit tags. [Prepare both detailed inputs for the same topic](https://x402-hub.qdtns53.workers.dev/en/qiita-vs-zenn/?via=github#prepare) or [review the React settings](../japan-developer-trends/examples.json). In Apify Console paste only the contents of each matching `arguments` object. Full article text is off in both examples.
+
 ## Preview an Apify x402 quote without a wallet
 
 [Review all nine examples](https://x402-hub.qdtns53.workers.dev/en/apify-x402/) or run the following from this directory with Node.js 22+. The second command sends the selected JSON file to Apify. Use the unchanged public sample. Keep private data and credentials out of these files.
