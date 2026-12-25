@@ -16,7 +16,7 @@ Omit --prod to include development dependencies. CSV goes to stdout. Report the 
 
 ## Optional follow-up for public packages
 
-Only when requested, prepare a preview with explicit public name/version pairs present in the lockfile. The command prints JSON and never submits it.
+Only when requested, prepare a preview with explicit public name/version pairs present in the lockfile. Only unscoped names with matching standard npm tarball URLs are eligible. Unknown, private, scoped and aliased entries are local only, including duplicates with conflicting origins. The URL alone does not establish public status. Confirm the selected names are safe to share. The command prints JSON and never submits it. The full local CSV can contain private names.
 
 ```sh
 node scripts/scan.mjs /path/to/package-lock.json --pick=react@18.3.1
