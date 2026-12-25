@@ -2,6 +2,10 @@
 
 Use a single Apify MCP connection to search five Japanese sources. For example, a market analyst looking at energy efficiency can search for open grants using **省エネ**, then look for company announcements using the same term. A grant listing describes funding availability. It does not establish that a company received funding.
 
+## Import Japanese references into Zotero
+
+[Try the free CiNii to RIS converter](https://x402-hub.qdtns53.workers.dev/en/cinii-to-ris/). The editable sample is fictional and works without an account. For a live literature search, review the paid CiNii Actor below, export its dataset as a JSON array and load the file in the converter. Articles, books and dissertations are supported. Review names and dates after import. Raw CiNii JSON-LD is a different format.
+
 ## Pick one source
 
 We publish these five paid Actors. The links open their Apify Store pages. You can inspect inputs and current pricing there before running anything. The example amounts below assume three returned records at the Apify Free plan event rates observed on 2026-12-25. Start charges and other account costs may apply.
