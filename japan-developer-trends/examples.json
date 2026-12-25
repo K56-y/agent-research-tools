@@ -1,0 +1,26 @@
+[
+  {
+    "name": "k56-y--qiita-japan-engineering-articles-scraper",
+    "arguments": {
+      "mode": "tag",
+      "tags": [
+        "React"
+      ],
+      "includeDetails": true,
+      "includeBody": false,
+      "maxItems": 3
+    }
+  },
+  {
+    "name": "k56-y--zenn-japan-tech-articles-scraper",
+    "arguments": {
+      "mode": "topic",
+      "topics": [
+        "react"
+      ],
+      "includeDetails": true,
+      "includeFullText": false,
+      "maxItems": 3
+    }
+  }
+]

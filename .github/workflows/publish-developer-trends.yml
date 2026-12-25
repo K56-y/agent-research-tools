@@ -1,0 +1,23 @@
+name: Publish Japan Developer Trends to MCP Registry
+on: workflow_dispatch
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    if: github.repository == 'K56-y/agent-research-tools' && github.ref == 'refs/heads/main' && github.actor == 'K56-y'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Verify release and manifest
+        run: |
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/K56-y/agent-research-tools/${GITHUB_SHA}/japan-developer-trends/server.json" -o server.json
+          echo 'be83dd8089b19469987e99bdc6ecc990d211504de2b5ea313d25fd3445d40b3e  server.json' | sha256sum -c -
+          curl -fsSL --retry 3 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.42/mcp-publisher_linux_amd64.tar.gz -o publisher.tgz
+          echo 'f4d61a0bff64fb829bb9be5baaa09e9d1fa3f63ada3f25d2017ce3a4109ba694  publisher.tgz' | sha256sum -c -
+          tar xzf publisher.tgz mcp-publisher
+          ./mcp-publisher validate server.json
+      - name: Publish verified manifest
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish server.json
