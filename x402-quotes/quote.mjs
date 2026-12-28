@@ -14,7 +14,9 @@ const options = new Map([
   ["audit_package_health", ["oss-audit", pkg, 10000]],
   ["audit_dependencies_batch", ["oss-audit", { packages: [pkg] }, 20000]],
   ["audit_site_ai_readiness", ["site-audit", { url: "https://example.com" }, 20000]],
-  ["audit_links_and_schema", ["site-audit", { url: "https://example.com" }, 10000]]
+  ["audit_links_and_schema", ["site-audit", { url: "https://example.com" }, 10000]],
+  // Synthetic paths for a quote only. A live report needs working pages.
+  ["audit_portfolio", ["site-audit", { urls: "https://example.com/|https://example.com/pricing" }, 500000]]
 ]);
 
 const name = process.argv[2];

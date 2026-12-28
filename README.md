@@ -1,13 +1,16 @@
 # Research tools for AI agents
 
-Compare hiring at AI companies, check a crawler rule, find company identifiers or estimate inference costs. The starter examples run without a wallet, account or API key. The two data lookups send a public example to a hosted service. The calculator runs locally.
+Check a website release, compare domain names, research companies or estimate inference costs. Start with a free browser example. Only use public inputs for hosted lookups.
 
-[Check a live report price with Coinbase Wallet MCP](x402-quotes/wallet-mcp.md) · Six copyable prompts for domains, company filings, package health and site audits. Quotes are free. I earn USDC on paid reports.
+I operate these MCP services and earn USDC on paid reports. [Check a price without a wallet](x402-quotes/) or [copy a quote-only prompt for Coinbase Wallet MCP](x402-quotes/wallet-mcp.md). Quotes are free. Each purchase needs separate approval.
 
 [Compare nine paid Apify tools and download sample inputs](apify-inputs/) · Includes startup fees and three-result estimates.
 
 | Task | Try in a browser | Reusable instructions |
 |---|---|---|
+| Verify a broken link fix before release | [Compare two sample reports for free](https://mcp-site-audit.qdtns53.workers.dev/link-check-ci/?via=github#repair-example) | [Quote a link and JSON-LD check](x402-quotes/wallet-mcp.md#broken-links-and-json-ld) · 0.01 USDC per page per scan |
+| Find pages that point to the same canonical URL on one site | [See a free client report](https://mcp-site-audit.qdtns53.workers.dev/agency/?via=github#sample) | [Preview a batch quote](x402-quotes/#compare-pages-before-handoff) · 0.50 USDC for 2–5 pages |
+| Shortlist a startup domain | [Preview 12 names](https://mcp-domain-intel.qdtns53.workers.dev/company?via=github) or [check one .com for free](https://mcp-domain-intel.qdtns53.workers.dev/com?via=github) | [Quote a registry check](x402-quotes/wallet-mcp.md#twelve-domain-candidates) · 0.05 USDC for all 12 |
 | Turn domain expirations into calendar reminders and CSV | [Try two example dates for free](https://mcp-domain-intel.qdtns53.workers.dev/renewals?via=docs#expiry-export) | [Get an unsigned batch quote](x402-quotes/#bulk-domain-expiry) |
 | Import Japanese grant deadlines into a calendar | [Free J-Grants JSON to ICS](https://x402-hub.qdtns53.workers.dev/en/jgrants-calendar/?via=github) | [Search across Japanese funding topics](japan-research/#track-japanese-grant-deadlines) |
 | Preview x402 batch settlement for nine Apify Actors | [Unsigned requests and deposit terms](https://x402-hub.qdtns53.workers.dev/en/apify-x402/) | [Node.js quote reader](apify-inputs/#preview-an-apify-x402-quote-without-a-wallet) |
@@ -85,12 +88,13 @@ A crawler result describes the site's published policy. It cannot prove a visit.
 
 ## Connect via MCP
 
-[Preview a live x402 quote without connecting a wallet](x402-quotes/). Inspect prices for ten tools before deciding whether to buy a report.
+[Preview a live x402 quote without connecting a wallet](x402-quotes/). Inspect prices for eleven tools before deciding whether to buy a report.
 
 Use Streamable HTTP. The following endpoints support read-only tools. Start with the free calls.
 
 | Server URL | Free tool | Example arguments |
 |---|---|---|
+| https://mcp-domain-intel.qdtns53.workers.dev/mcp | `check_com_availability` | `{"domain":"example.com"}` |
 | https://mcp-oss-audit.qdtns53.workers.dev/mcp | `quick_vuln_check` | `{"ecosystem":"npm","name":"react","version":"18.3.1"}` |
 | https://mcp-site-audit.qdtns53.workers.dev/mcp | `quick_ai_bot_check` | `{"url":"https://example.com/"}` |
 | https://mcp-company-intel.qdtns53.workers.dev/mcp | `resolve_company` | `{"q":"7203"}` |
@@ -99,4 +103,4 @@ Review the relevant SKILL.md before copying its directory to a compatible agent'
 
 ## Costs and disclosure
 
-I operate the linked services. Optional detailed reports use x402 on Base and cost 0.01–0.05 USDC per request. Inspect the quote and authorize each purchase separately. The example script cannot sign or pay. The hosted calculator includes a labeled GPU rental referral link that may earn me a commission.
+I operate the linked MCP services. The x402 examples cost 0.01–0.05 USDC per paid report on Base, except for the 0.50 USDC page comparison. Inspect the quote and authorize each purchase separately. The example script cannot sign or pay. The hosted calculator includes a labeled GPU rental referral link that may earn me a commission.
