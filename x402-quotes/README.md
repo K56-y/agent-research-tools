@@ -4,6 +4,8 @@
 
 Run one live quote with the official [x402 MCP client](https://github.com/x402-foundation/x402/blob/main/specs/transports-v2/mcp.md). No wallet, key or signature is needed. This tool never signs or pays. I operate the four services and earn USDC from successful paid calls. Quotes are free.
 
+Already have a report? [Build a fix list from one scan](#verify-a-repair) or [compare domain expiry dates](#bulk-domain-expiry) for free. Both examples use fictional data and work without a quote.
+
 ## Quote your own public target
 
 Use Node.js 22 or newer. From this directory, preview the exact destination and arguments offline. Replace the example with a public page you manage.
@@ -69,7 +71,18 @@ The second command sends a fixed public example and displays the current recipie
 
 ## Verify a repair
 
-[See the client handoff](https://mcp-site-audit.qdtns53.workers.dev/client-link-report/?via=github#repair-example). A live check tests up to 40 links on one public page. For confirmed 404 or 410 responses, use estimated HTML line numbers to locate the link. Review unreachable targets separately. Save the original JSON before making a change. A second live check costs another 0.01 USDC, so two checks total 0.02 USDC. Comparing the two saved reports locally is free.
+[Open a fictional fix list](https://mcp-site-audit.qdtns53.workers.dev/client-link-report/?via=github#first-check). Two links point to the same missing page. Look near HTML lines 42 and 128. The 429 response stays unverified. Choose **Use saved reports** to print a fix list from one `audit_links_and_schema` JSON. Your files stay in the browser.
+
+To try the same case offline, save and inspect [link-diff.mjs](https://mcp-site-audit.qdtns53.workers.dev/link-diff.mjs) in this repository’s `x402-quotes/` directory. Run these commands there with Node.js 20+ and the [bundled examples](../skills/link-audit/examples/). No packages or wallet are needed.
+
+```sh
+node link-diff.mjs --review ../skills/link-audit/examples/links.json
+node link-diff.mjs ../skills/link-audit/examples/links.json ../skills/link-audit/examples/links-after.json
+```
+
+The first command returns `FAIL` (exit 1) for the 404 and invalid JSON-LD. The [before and after comparison](https://mcp-site-audit.qdtns53.workers.dev/client-link-report/?via=github#repair-example) returns `PASS` (exit 0) with one restored destination. Keep real CLI output private because it includes full URLs.
+
+To verify a repair, compare reports for the same page in chronological order. A fresh check covers up to 40 links in the server HTML for 0.01 USDC. Two separately approved scans cost 0.02 USDC total.
 
 ## Compare pages before handoff
 
@@ -96,6 +109,8 @@ For a paid result, use a separate x402-compatible MCP client with automatic paym
 
 ## Bulk domain expiry
 
-Run `node quote.mjs check_domain_renewals` here to check the price without paying. A live lookup costs 0.05 USDC on Base for 2–10 distinct registered domains. For 2–4 names, separate 0.01 USDC profiles cost less. Use only names you manage.
+[Open the free expiry comparison](https://mcp-domain-intel.qdtns53.workers.dev/renewals?via=github#expiry-export) and select **Try a fictional comparison**. One expiry moves later and one stays the same. Confirm billing with your registrar even if a registry date advances.
 
-[Try a free calendar and CSV example](https://mcp-domain-intel.qdtns53.workers.dev/renewals?via=docs#expiry-export) before buying. If you already have a successful API response, save the report object containing `tool` and `items` as JSON and open it in the converter. It runs locally. The calendar requests a reminder 30 days ahead of registry expiry. Verify alerts after importing and confirm billing dates with your registrar.
+Open the latest `check_domain_renewals` JSON or successful MCP result first. Add an earlier report to see changes and names omitted from the latest check. Both reports need timestamps and at least one shared domain. Files stay in the browser (100 KB max each). CSV and calendar exports include only the latest dates. For dated live reports, check the 30-day alerts after import.
+
+Run `node quote.mjs check_domain_renewals` here to check the price without paying. A live lookup costs 0.05 USDC on Base for 2–10 distinct registered domains. For 2–4 names, separate 0.01 USDC profiles cost less but cannot be imported into this comparison. Use only names you manage.

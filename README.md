@@ -8,10 +8,10 @@ I operate these MCP services and earn USDC on paid reports. [Check a price witho
 
 | Task | Try in a browser | Reusable instructions |
 |---|---|---|
-| Verify a broken link fix before release | [Compare two sample reports for free](https://mcp-site-audit.qdtns53.workers.dev/link-check-ci/?via=github#repair-example) | [Compare saved results offline](skills/link-audit/SKILL.md) · [Get a free quote](x402-quotes/README.md#quote-your-own-public-target) · 0.01 USDC per new scan |
+| Locate broken links in the HTML and verify repairs | [See a printable fix list](https://mcp-site-audit.qdtns53.workers.dev/client-link-report/?via=github#first-check) or [compare before and after](https://mcp-site-audit.qdtns53.workers.dev/link-check-ci/?via=github#repair-example) | [Review one saved Site Audit JSON for free](x402-quotes/#verify-a-repair) · [Link audit skill](skills/link-audit/SKILL.md) · 0.01 USDC per new scan |
+| See which domain expiry dates changed and which names went unchecked | [Compare saved reports locally for free](https://mcp-domain-intel.qdtns53.workers.dev/renewals?via=github#expiry-export) | [Export the latest dates to CSV or a calendar](x402-quotes/#bulk-domain-expiry) |
 | Find pages that point to the same canonical URL on one site | [See a free client report](https://mcp-site-audit.qdtns53.workers.dev/agency/?via=github#sample) | [Preview a batch quote](x402-quotes/#compare-pages-before-handoff) · 0.50 USDC for 2–5 pages |
 | Shortlist a startup domain | [Preview 12 names](https://mcp-domain-intel.qdtns53.workers.dev/company?via=github) or [check one .com for free](https://mcp-domain-intel.qdtns53.workers.dev/com?via=github) | [Quote a registry check](x402-quotes/wallet-mcp.md#twelve-domain-candidates) · 0.05 USDC for all 12 |
-| Turn domain expirations into calendar reminders and CSV | [Try two example dates for free](https://mcp-domain-intel.qdtns53.workers.dev/renewals?via=docs#expiry-export) | [Get an unsigned batch quote](x402-quotes/#bulk-domain-expiry) |
 | Import Japanese grant deadlines into a calendar | [Free J-Grants JSON to ICS](https://x402-hub.qdtns53.workers.dev/en/jgrants-calendar/?via=github) | [Search across Japanese funding topics](japan-research/#track-japanese-grant-deadlines) |
 | Preview x402 batch settlement for nine Apify Actors | [Unsigned requests and deposit terms](https://x402-hub.qdtns53.workers.dev/en/apify-x402/) | [Node.js quote reader](apify-inputs/#preview-an-apify-x402-quote-without-a-wallet) |
 | Compare Japanese developer articles about React | [Explore 20 React articles](https://x402-hub.qdtns53.workers.dev/en/qiita-vs-zenn/?via=github) | [MCP setup and offline comparison](japan-developer-trends/) |
@@ -39,7 +39,9 @@ I operate these four remote servers. Each link opens a VS Code configuration for
 | [AI crawler rules](https://mcp-site-audit.qdtns53.workers.dev/) | [Review in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522site-audit%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp-site-audit.qdtns53.workers.dev%252Fmcp%2522%257D) | `quick_ai_bot_check` · `{"url": "https://example.com"}` |
 | [Public package advisories](https://mcp-oss-audit.qdtns53.workers.dev/) | [Review in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522oss-audit%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp-oss-audit.qdtns53.workers.dev%252Fmcp%2522%257D) | `quick_vuln_check` · `{"ecosystem": "npm", "name": "lodash", "version": "4.17.21"}` |
 
-For Codex CLI, for example, run `codex mcp add company-intel --url https://mcp-company-intel.qdtns53.workers.dev/mcp`. Ask it to resolve AAPL and stop there. Each linked site also shows Claude Code setup.
+For Codex CLI, open **How to connect → Codex CLI** on [Site Audit](https://x402-hub.qdtns53.workers.dev/en/servers/site-audit/?via=github) or [Domain Intel](https://x402-hub.qdtns53.workers.dev/en/servers/domain-intel/?via=github). Each guide includes setup commands and a prompt for one free call. The link preview counts links without testing destinations. The domain preview suggests names without checking availability.
+
+For company identifiers, run `codex mcp add company-intel --url https://mcp-company-intel.qdtns53.workers.dev/mcp`. Ask Codex to resolve AAPL and stop there. Each linked site also shows Claude Code setup.
 
 I earn USDC from paid calls. The [unsigned quote example](x402-quotes/) checks prices without authorizing a payment. Use a separate x402-capable client and approve the amount and recipient before paying.
 
