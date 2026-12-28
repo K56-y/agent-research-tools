@@ -22,7 +22,7 @@
     },
     {
       "name": "research-kit",
-      "description": "Compare hiring snapshots, check crawler rules, find EDINET or SEC IDs, inventory npm licenses and estimate AI costs.",
+      "description": "Verify link repairs offline, compare hiring snapshots, check crawler rules, find EDINET or SEC IDs, inventory npm licenses and estimate AI costs.",
       "source": "./"
     }
   ],

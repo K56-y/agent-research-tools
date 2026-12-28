@@ -8,7 +8,7 @@ I operate these MCP services and earn USDC on paid reports. [Check a price witho
 
 | Task | Try in a browser | Reusable instructions |
 |---|---|---|
-| Verify a broken link fix before release | [Compare two sample reports for free](https://mcp-site-audit.qdtns53.workers.dev/link-check-ci/?via=github#repair-example) | [Quote a link and JSON-LD check](x402-quotes/wallet-mcp.md#broken-links-and-json-ld) · 0.01 USDC per page per scan |
+| Verify a broken link fix before release | [Compare two sample reports for free](https://mcp-site-audit.qdtns53.workers.dev/link-check-ci/?via=github#repair-example) | [Compare saved results offline](skills/link-audit/SKILL.md) · [Quote a fresh check](x402-quotes/README.md#quote-your-own-public-target) for 0.01 USDC per page |
 | Find pages that point to the same canonical URL on one site | [See a free client report](https://mcp-site-audit.qdtns53.workers.dev/agency/?via=github#sample) | [Preview a batch quote](x402-quotes/#compare-pages-before-handoff) · 0.50 USDC for 2–5 pages |
 | Shortlist a startup domain | [Preview 12 names](https://mcp-domain-intel.qdtns53.workers.dev/company?via=github) or [check one .com for free](https://mcp-domain-intel.qdtns53.workers.dev/com?via=github) | [Quote a registry check](x402-quotes/wallet-mcp.md#twelve-domain-candidates) · 0.05 USDC for all 12 |
 | Turn domain expirations into calendar reminders and CSV | [Try two example dates for free](https://mcp-domain-intel.qdtns53.workers.dev/renewals?via=docs#expiry-export) | [Get an unsigned batch quote](x402-quotes/#bulk-domain-expiry) |
@@ -64,8 +64,17 @@ Start a new session and try `/research-kit:find-company-filings Resolve 7203 to 
 |---|---|
 | [startup-domains](https://github.com/K56-y/domain-availability-skill) | `/startup-domains:domain-availability` |
 | [gpu-quotes](https://github.com/K56-y/gpu-rental-estimator) | `/gpu-quotes:gpu-rental-cost` |
-| [research-kit](https://github.com/K56-y/agent-research-tools) | `/research-kit:check-ai-crawlers`, `/research-kit:compare-ai-hiring`, `/research-kit:compare-gpu-api-cost`, `/research-kit:estimate-agent-profit`, `/research-kit:find-company-filings`, `/research-kit:inventory-npm-licenses`, `/research-kit:price-llm-inference` |
+| [research-kit](https://github.com/K56-y/agent-research-tools) | `/research-kit:link-audit`, `/research-kit:check-ai-crawlers`, `/research-kit:compare-ai-hiring`, `/research-kit:compare-gpu-api-cost`, `/research-kit:estimate-agent-profit`, `/research-kit:find-company-filings`, `/research-kit:inventory-npm-licenses`, `/research-kit:price-llm-inference` |
 
+### Check a repair before sending a client report
+
+Use the [link-audit skill](skills/link-audit/SKILL.md) in research-kit 1.1.0 or later. The original seven ZIPs are unchanged. With two saved Site Audit results, try this in Claude Code.
+
+```text
+/research-kit:link-audit Compare before.json and after.json offline. List restored links, remaining failures, unverified destinations and JSON-LD changes. Draft a short client summary and keep it local.
+```
+
+The comparison is free. On explicit request, the free `preview_link_audit` MCP tool counts links on one approved public page without visiting the destinations. If a report is missing, a fresh destination check requires a quote and explicit approval for one 0.01 USDC charge on Base. A separately approved recheck brings the total for two scans to 0.02 USDC.
 
 ## Run the examples
 
