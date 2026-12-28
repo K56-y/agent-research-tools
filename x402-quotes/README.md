@@ -2,7 +2,51 @@
 
 [Copy a Coinbase Wallet MCP prompt](wallet-mcp.md) or generate one offline with your own public query.
 
-Run one live quote with the official [x402 MCP client](https://github.com/x402-foundation/x402/blob/main/specs/transports-v2/mcp.md). This example has no signer and disables automatic payments. I operate the four services and earn USDC from successful paid calls. Quotes are free.
+Run one live quote with the official [x402 MCP client](https://github.com/x402-foundation/x402/blob/main/specs/transports-v2/mcp.md). No wallet, key or signature is needed. This tool never signs or pays. I operate the four services and earn USDC from successful paid calls. Quotes are free.
+
+## Quote your own public target
+
+Use Node.js 22 or newer. From this directory, preview the exact destination and arguments offline. Replace the example with a public page you manage.
+
+```sh
+node quote.mjs audit_links_and_schema --target https://example.org/docs/ --preview --json
+```
+
+Check `endpoint`, `params.name` and `params.arguments` before sending. The preview uses the local price list and reports `quote: null`. To request a live quote, install the pinned dependencies once and omit `--preview`.
+
+```sh
+npm ci --ignore-scripts
+node quote.mjs audit_links_and_schema --target https://example.org/docs/ --json
+```
+
+The service receives the target once in an unsigned MCP tool call. The script never fetches that page directly. Check public inputs yourself. A syntactically valid hostname may still resolve privately. Keep confidential company names, private package names, personal data, and secret paths out of commands, shell history and logs.
+
+| Tool | Public input after the tool name | Base USDC |
+|---|---|---:|
+| `audit_links_and_schema` | `--target https://example.org/docs/` | 0.01 |
+| `audit_site_ai_readiness` | `--target https://example.org/` | 0.02 |
+| `audit_portfolio` | `--target https://example.org/ --target https://example.org/pricing` | 0.50 |
+| `get_domain_profile` | `--target example.org` | 0.01 |
+| `audit_domain_security` | `--target example.org` | 0.02 |
+| `check_domain_renewals` | `--target example.org --target example.net` | 0.05 |
+| `check_company_domains` | `--target "North Pine"` | 0.05 |
+| `get_company_filings` | `--target MSFT` | 0.02 |
+| `get_us_financial_summary` | `--target NVDA` | 0.03 |
+| `audit_package_health` | `--target npm:lodash@4.17.20` | 0.01 |
+| `audit_dependencies_batch` | `--target npm:lodash@4.17.20 --target pypi:requests@2.19.0` | 0.02 |
+
+Use literal HTTPS page URLs with ordinary ASCII paths. Omit logins, ports, queries, fragments and encoded paths. For a portfolio, repeat `--target` for 2–5 distinct pages on one origin, up to 300 characters each. Renewals accept 2–10 distinct bare domains. Company names use 2–40 English letters, digits or spaces. US tickers use 1–5 letters. Package inputs use unscoped npm or PyPI names and exact numeric versions, up to 50 per batch. Invalid input stops locally. Omitting `--target` selects the original fixed sample.
+
+## Use the JSON in an existing client
+
+`--json` emits one JSON object on success and nothing on failure. Check the exit status first. `endpoint` is the Streamable HTTP server and `params` contains the exact MCP `tools/call` name and arguments. A client can display these fields for review without making another call. Always leave automatic payment disabled.
+
+- `sample` identifies built-in examples. `paid` is always false. `USDC` is a decimal string.
+- A live `quote` contains the resource, x402 version, scheme, network, asset contract, atomic amount, recipient and timeout. For example, `"10000"` atomic units equal 0.01 USDC.
+- The client checks the public card and tool listing before sending the target. It requires a single exact Base mainnet USDC offer. HTTPS resources must match the full MCP endpoint and Bazaar tool identity. Legacy `x402://TOOL_NAME` resources must match the requested tool exactly. Redirects stop the request.
+- The card and quote come from the same operator. Verify ownership independently. A quote covers a tool price and does not cryptographically bind the supplied arguments. Keep the reviewed arguments with the quote. Any purchase requires a fresh quote and separate approval.
+
+Run `node --test quotes.test.mjs` after installation for the offline tests. They replace network requests with local responses.
 
 ## Choose a free example
 
@@ -14,25 +58,14 @@ Run one live quote with the official [x402 MCP client](https://github.com/x402-f
 
 ## Get an unsigned quote
 
-Use Node.js 22 or newer. Run the setup once in this directory, then choose one command from the table. For example, to check the price of a single page, run
+After setup, list all eleven tools offline and request one fixed example.
 
 ```sh
-npm ci --ignore-scripts
 node quote.mjs
 node quote.mjs audit_links_and_schema
 ```
 
-The first Node command lists eleven tools offline. The second sends a fixed public example and displays the current recipient and quoted price. It expects 0.01 USDC on Base. The script stops on a mismatch. It checks the recipient against the same service's public card, which cannot independently prove ownership.
-
-| Task | Example tool | Price per call | MCP URL |
-|---|---|---:|---|
-| Check links and JSON-LD on one page | audit_links_and_schema | 0.01 USDC | https://mcp-site-audit.qdtns53.workers.dev/mcp |
-| Compare 2–5 pages | audit_portfolio | 0.50 USDC | https://mcp-site-audit.qdtns53.workers.dev/mcp |
-| Check 12 domain candidates | check_company_domains | 0.05 USDC | https://mcp-domain-intel.qdtns53.workers.dev/mcp |
-| Review one domain's registration | get_domain_profile | 0.01 USDC | https://mcp-domain-intel.qdtns53.workers.dev/mcp |
-| Find official filings | get_company_filings | 0.02 USDC | https://mcp-company-intel.qdtns53.workers.dev/mcp |
-| Check one package | audit_package_health | 0.01 USDC | https://mcp-oss-audit.qdtns53.workers.dev/mcp |
-| Review a site's AI readiness | audit_site_ai_readiness | 0.02 USDC | https://mcp-site-audit.qdtns53.workers.dev/mcp |
+The second command sends a fixed public example and displays the current recipient and quoted price. It expects 0.01 USDC on Base.
 
 ## Verify a repair
 
