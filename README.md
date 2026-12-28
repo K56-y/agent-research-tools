@@ -55,6 +55,21 @@ Choose **check-ai-crawlers.zip** to inspect a public page's crawler rules. Confi
 
 Use [Upload a skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude) if enabled in your workspace. Select one skill ZIP, still compressed. Skip the automatic source archives. Hosted lookups need network access.
 
+## Preview an npm license inventory offline
+
+Try the [npm license skill](skills/inventory-npm-licenses/) with Node.js 18+ and its fictional lockfile. The demo deliberately omits one license label. A missing label needs review before drawing any conclusion about the license.
+
+```sh
+cd skills/inventory-npm-licenses
+node scripts/scan.mjs fixtures/demo-lock.json
+node scripts/scan.mjs fixtures/demo-lock.json --plan --pick=react@18.3.1
+node scripts/scan.mjs fixtures/demo-lock.json --plan --pick=react@18.3.1 --pick=lodash@4.17.21
+```
+
+The commands send nothing. The last two preview the input and estimated total for an optional OSS Audit report. One distinct public version uses the single package report (0.01 USDC). Two to 50 use one batch (0.02 USDC total). Partial batch reports cost the full price. Keep lockfiles private and check each selected name before approving any external lookup. Payment requires separate approval of a live quote.
+
+[Open the free browser checker](https://mcp-oss-audit.qdtns53.workers.dev/npm-license-checker/?via=github) · [Browse the four public MCP examples and reference prices (JSON)](https://x402-hub.qdtns53.workers.dev/research-tools.json)
+
 ## Install in Claude Code
 
 Add the [K56-y community marketplace](https://github.com/K56-y/agent-research-tools) once, then install only the plugin you want.

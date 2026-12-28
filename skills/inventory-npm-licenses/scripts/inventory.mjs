@@ -1,4 +1,8 @@
-
+function eligible(name,version){
+  return typeof name==='string'&&/^[a-z0-9][a-z0-9._~-]{0,213}$/.test(name)&&
+    typeof version==='string'&&version.length<=64&&
+    /^\d+\.\d+\.\d+(?:-[\da-z-]+(?:\.[\da-z-]+)*)?(?:\+[\da-z-]+(?:\.[\da-z-]+)*)?$/i.test(version);
+}
 export function inventory(lock,prod=false){
   if(![2,3].includes(lock?.lockfileVersion)||!lock.packages||typeof lock.packages!=='object'||Array.isArray(lock.packages))
     throw Error('Choose an npm package-lock.json v2 or v3 with a packages map.');
@@ -12,7 +16,7 @@ export function inventory(lock,prod=false){
     const name=p?.name??actual,version=p?.version;
     if(typeof name!=='string'||typeof version!=='string')continue;
     if((p.private!==undefined&&p.private!==false)||p.link||name!==actual||
-       !/^[a-z0-9][a-z0-9._~-]*$/.test(name)||
+       !eligible(name,version)||
        p.resolved!=='https://registry.npmjs.org/'+name+'/-/'+name+'-'+version+'.tgz')
       localOnly.add(name+'@'+version);
   }
@@ -45,6 +49,24 @@ export function toCSV(rows){
 }
 export function batch(rows){
   if(!rows.length||rows.length>50)throw Error('Select 1–50 versions.');
-  if(rows.some(r=>r.localOnly!==false))throw Error('Local-only packages cannot be included. Select unscoped packages with standard public npm tarball URLs.');
+  if(rows.some(r=>r.localOnly!==false||!eligible(r.name,r.version)))throw Error('Local-only packages cannot be included. Select unscoped packages with standard public npm tarball URLs.');
   return {packages:rows.map(({name,version})=>({ecosystem:'npm',name,version}))};
+}
+
+// A local estimate only. Only input is shaped for the named tool.
+export function auditPlan(rows){
+  // Reject private copies before deduplicating public versions.
+  const input=batch(rows);
+  const packages=Array.from(new Map(input.packages.map(p=>[p.name+'@'+p.version,p])).values());
+  const single=packages.length===1;
+  return {
+    previewOnly:true,
+    tool:single?'audit_package_health':'audit_dependencies_batch',
+    cost:single?'0.01':'0.02',
+    currency:'USDC',
+    network:'Base',
+    input:single?packages[0]:{packages},
+    notice:'Free local preview. Estimated cost only. Nothing sent or paid. Confirm every name is public. Get explicit approval to share the input, then an unsigned quote. Require separate payment approval before each purchase.'+
+      (single?'':' Partial batch results cost the full batch price.')
+  };
 }

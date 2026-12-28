@@ -1,6 +1,6 @@
 {
   "name": "research-kit",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Verify link repairs offline, compare hiring snapshots, check crawler rules, find EDINET or SEC IDs, inventory npm licenses and estimate AI costs.",
   "author": {
     "name": "K56-y"
