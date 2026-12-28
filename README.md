@@ -47,7 +47,7 @@ I earn USDC from paid calls. The [unsigned quote example](x402-quotes/) checks p
 
 ## Use in Claude without a terminal
 
-[Get the two Site Audit ZIPs and checksums](https://github.com/K56-y/agent-research-tools/releases/tag/audit-skills-v1.1.1) · [Original seven skill ZIPs](https://github.com/K56-y/agent-research-tools/releases/tag/skills-v1.0.0) · [Free examples](https://x402-hub.qdtns53.workers.dev/en/research-tools/?via=github)
+[Get the two Site Audit ZIPs and checksums](https://github.com/K56-y/agent-research-tools/releases/tag/audit-skills-v1.1.1) · [npm license inventory ZIP, demo and checksum](https://github.com/K56-y/agent-research-tools/releases/tag/inventory-skill-v1.2.0) · [Original seven skill ZIPs](https://github.com/K56-y/agent-research-tools/releases/tag/skills-v1.0.0) · [Free examples](https://x402-hub.qdtns53.workers.dev/en/research-tools/?via=github)
 
 For a two-minute example, start with **link-audit.zip**. It includes fictional before and after reports. Ask the assistant to compare the bundled examples without opening a website, then explain which repairs are still unverified. No external scan, API key or wallet is needed for the example.
 
