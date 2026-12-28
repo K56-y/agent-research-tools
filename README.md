@@ -8,7 +8,7 @@ I operate these MCP services and earn USDC on paid reports. [Check a price witho
 
 | Task | Try in a browser | Reusable instructions |
 |---|---|---|
-| Verify a broken link fix before release | [Compare two sample reports for free](https://mcp-site-audit.qdtns53.workers.dev/link-check-ci/?via=github#repair-example) | [Compare saved results offline](skills/link-audit/SKILL.md) · [Quote a fresh check](x402-quotes/README.md#quote-your-own-public-target) for 0.01 USDC per page |
+| Verify a broken link fix before release | [Compare two sample reports for free](https://mcp-site-audit.qdtns53.workers.dev/link-check-ci/?via=github#repair-example) | [Compare saved results offline](skills/link-audit/SKILL.md) · [Get a free quote](x402-quotes/README.md#quote-your-own-public-target) · 0.01 USDC per new scan |
 | Find pages that point to the same canonical URL on one site | [See a free client report](https://mcp-site-audit.qdtns53.workers.dev/agency/?via=github#sample) | [Preview a batch quote](x402-quotes/#compare-pages-before-handoff) · 0.50 USDC for 2–5 pages |
 | Shortlist a startup domain | [Preview 12 names](https://mcp-domain-intel.qdtns53.workers.dev/company?via=github) or [check one .com for free](https://mcp-domain-intel.qdtns53.workers.dev/com?via=github) | [Quote a registry check](x402-quotes/wallet-mcp.md#twelve-domain-candidates) · 0.05 USDC for all 12 |
 | Turn domain expirations into calendar reminders and CSV | [Try two example dates for free](https://mcp-domain-intel.qdtns53.workers.dev/renewals?via=docs#expiry-export) | [Get an unsigned batch quote](x402-quotes/#bulk-domain-expiry) |
@@ -45,7 +45,11 @@ I earn USDC from paid calls. The [unsigned quote example](x402-quotes/) checks p
 
 ## Use in Claude without a terminal
 
-[Choose one of seven skill ZIPs and review checksums](https://github.com/K56-y/agent-research-tools/releases/tag/skills-v1.0.0) · [Free examples](https://x402-hub.qdtns53.workers.dev/en/research-tools/?via=github)
+[Get the two Site Audit ZIPs and checksums](https://github.com/K56-y/agent-research-tools/releases/tag/audit-skills-v1.1.1) · [Original seven skill ZIPs](https://github.com/K56-y/agent-research-tools/releases/tag/skills-v1.0.0) · [Free examples](https://x402-hub.qdtns53.workers.dev/en/research-tools/?via=github)
+
+For a two-minute example, start with **link-audit.zip**. It includes fictional before and after reports. Ask the assistant to compare the bundled examples without opening a website, then explain which repairs are still unverified. No external scan, API key or wallet is needed for the example.
+
+Choose **check-ai-crawlers.zip** to inspect a public page's crawler rules. Confirm the site first. This lookup sends the public URL to Site Audit. If the policy is uncertain, review the page URL and rerun the free check before considering an order.
 
 Use [Upload a skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude) if enabled in your workspace. Select one skill ZIP, still compressed. Skip the automatic source archives. Hosted lookups need network access.
 
@@ -68,7 +72,7 @@ Start a new session and try `/research-kit:find-company-filings Resolve 7203 to 
 
 ### Check a repair before sending a client report
 
-Use the [link-audit skill](skills/link-audit/SKILL.md) in research-kit 1.1.0 or later. The original seven ZIPs are unchanged. With two saved Site Audit results, try this in Claude Code.
+Use the [link-audit skill](skills/link-audit/SKILL.md) in research-kit 1.1.0 or later. The practice reports are included from 1.1.1 onwards. With two saved Site Audit results, try this in Claude Code.
 
 ```text
 /research-kit:link-audit Compare before.json and after.json offline. List restored links, remaining failures, unverified destinations and JSON-LD changes. Draft a short client summary and keep it local.
