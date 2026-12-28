@@ -71,7 +71,7 @@ export const tools = new Map([
   ["get_company_filings", ["company-intel", 20000, ["AAPL"], single(v => ({ q: ticker(v), market: "us" }))]],
   ["get_us_financial_summary", ["company-intel", 30000, ["AAPL"], single(v => ({ q: ticker(v) }))]],
   ["audit_package_health", ["oss-audit", 10000, [packageExample], single(packageRef)]],
-  ["audit_dependencies_batch", ["oss-audit", 20000, [packageExample], values => ({ packages: values.map(packageRef) }), 1, 50]],
+  ["audit_dependencies_batch", ["oss-audit", 20000, [packageExample, "pypi:requests@2.19.0"], values => ({ packages: values.map(packageRef) }), 1, 50]],
   ["audit_site_ai_readiness", ["site-audit", 20000, ["https://example.com"], pageArgs]],
   ["audit_links_and_schema", ["site-audit", 10000, ["https://example.com"], pageArgs]],
   ["audit_portfolio", ["site-audit", 500000, ["https://example.com/", "https://example.com/pricing"], portfolio, 2, 5]]

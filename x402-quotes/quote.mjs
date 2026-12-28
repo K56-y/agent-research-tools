@@ -1,4 +1,4 @@
-import { parseArgs } from "node:util";
+import { inspect, parseArgs } from "node:util";
 import { pathToFileURL } from "node:url";
 import { asset, network, plan, tools } from "./catalog.mjs";
 
@@ -121,10 +121,20 @@ async function probe(request) {
   }
 }
 
+function batchNotice(sample = false) {
+  const price = name => (tools.get(name)[1] / 1e6).toFixed(2) + " USDC";
+  const example = sample ? "Public example (" + tools.get("audit_dependencies_batch")[2].join(", ") + "). Never pay for this example.\n" : "";
+  return example + "For one version, audit_package_health costs " + price("audit_package_health") +
+    " and uses a different report format. An audit_dependencies_batch report costs " +
+    price("audit_dependencies_batch") + " total, even for partial results. " +
+    "Quotes are free. Each purchase requires explicit approval.";
+}
+
 export async function main(args) {
   if (!args.length) {
     console.log("Choose one example with node quote.mjs TOOL_NAME");
     for (const [name, [, units]] of tools) console.log(name, units / 1e6, "USDC");
+    console.log(batchNotice());
     return;
   }
   let request, flags;
@@ -142,11 +152,13 @@ export async function main(args) {
   const quote = flags.preview ? null : await probe(request);
   const result = { endpoint, params, sample, paid: false, USDC: (units / 1e6).toFixed(2), quote };
   if (flags.json) console.log(JSON.stringify(result));
-  else console.log({
+  // Show every validated target. Node's default depth collapses a batch into [Object].
+  else console.log(inspect({
     name: params.name, base: new URL(endpoint).origin, args: params.arguments,
     USDC: units / 1e6, network: "Base", recipient: quote?.payTo ?? "Offline preview only",
     sample, paid: false
-  });
+  }, { depth: null, maxArrayLength: null, maxStringLength: null, colors: false }));
+  if (!flags.json && params.name === "audit_dependencies_batch") console.log(batchNotice(sample));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

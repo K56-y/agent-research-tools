@@ -37,7 +37,17 @@ The service receives the target once in an unsigned MCP tool call. The script ne
 | `audit_package_health` | `--target npm:lodash@4.17.20` | 0.01 |
 | `audit_dependencies_batch` | `--target npm:lodash@4.17.20 --target pypi:requests@2.19.0` | 0.02 |
 
-Use literal HTTPS page URLs with ordinary ASCII paths. Omit logins, ports, queries, fragments and encoded paths. For a portfolio, repeat `--target` for 2–5 distinct pages on one origin, up to 300 characters each. Renewals accept 2–10 distinct bare domains. Company names use 2–40 English letters, digits or spaces. US tickers use 1–5 letters. Package inputs use unscoped npm or PyPI names and exact numeric versions, up to 50 per batch. Invalid input stops locally. Omitting `--target` selects the original fixed sample.
+Use literal HTTPS page URLs with ordinary ASCII paths. Omit logins, ports, queries, fragments and encoded paths. For a portfolio, repeat `--target` for 2–5 distinct pages on one origin, up to 300 characters each. Renewals accept 2–10 distinct bare domains. Company names use 2–40 English letters, digits or spaces. US tickers use 1–5 letters. Package inputs use unscoped npm or PyPI names and exact numeric versions, up to 50 per batch. Invalid input stops locally. Omitting `--target` selects the built-in example.
+
+### Preview an OSS Audit batch offline
+
+```sh
+node quote.mjs audit_dependencies_batch --preview
+```
+
+This previews the published pair `npm:lodash@4.17.20` and `pypi:requests@2.19.0` without sending anything. Quotes are free. Never pay for the example.
+
+For one version, `audit_package_health` costs **0.01 USDC** and returns a different report format. Choosing `audit_dependencies_batch` costs **0.02 USDC total** for a report, even for a single version or partial results. Check `summary.notFound` and the coverage notes. If no version has a deps.dev record or a matching OSV advisory, the batch fails without charge. Each purchase requires explicit approval of the exact input and payment terms.
 
 ## Use the JSON in an existing client
 

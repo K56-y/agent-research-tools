@@ -63,6 +63,46 @@ test("the offline price list includes the three browser workflows", () => {
   assert.match(result.stdout, /^audit_portfolio 0\.50? USDC$/m);
   assert.match(result.stdout, /^audit_links_and_schema 0\.01 USDC$/m);
   assert.match(result.stdout, /^check_company_domains 0\.05 USDC$/m);
+  assert.match(result.stdout, /partial results.*explicit approval/);
+});
+
+test("the OSS batch preview uses the published pair and keeps explicit single inputs at the batch price", async t => {
+  const http = t.mock.method(globalThis, "fetch", () => { throw Error("Unexpected request"); });
+  const log = t.mock.method(console, "log", () => {});
+  const name = "audit_dependencies_batch";
+  const lodash = { ecosystem: "npm", name: "lodash", version: "4.17.20" };
+  const requests = { ecosystem: "pypi", name: "requests", version: "2.19.0" };
+  for (const [targets, packages] of [[[], [lodash, requests]], [["--target", "pypi:requests@2.19.0"], [requests]]]) {
+    const args = [name, "--preview", ...targets];
+    await main([...args, "--json"]);
+    assert.equal(log.mock.callCount(), 1);
+    assert.deepEqual(JSON.parse(log.mock.calls[0].arguments[0]), {
+      endpoint: "https://mcp-oss-audit.qdtns53.workers.dev/mcp",
+      params: { name, arguments: { packages } }, sample: !targets.length, paid: false, USDC: "0.02", quote: null
+    });
+    log.mock.resetCalls();
+    await main(args);
+    const notice = log.mock.calls.at(-1).arguments[0];
+    if (!targets.length) assert.match(notice, /npm:lodash@4\.17\.20, pypi:requests@2\.19\.0.*Never pay/);
+    else assert.doesNotMatch(notice, /Public example|lodash/);
+    assert.match(notice, /audit_package_health costs 0\.01 USDC.*different report format/);
+    assert.match(notice, /audit_dependencies_batch report costs 0\.02 USDC total.*partial results/);
+    assert.match(notice, /Quotes are free.*explicit approval/);
+    log.mock.resetCalls();
+  }
+  assert.equal(http.mock.callCount(), 0);
+});
+
+test("the text preview identifies all 50 requested package versions without elision", () => {
+  const targets = Array.from({ length: 50 }, (_, i) => "npm:demo-" + i + "@1.2." + i);
+  const result = run("quote.mjs", "audit_dependencies_batch", "--preview",
+    ...targets.flatMap(target => ["--target", target]));
+  assert.equal(result.status, 0, result.stderr);
+  assert.doesNotMatch(result.stdout, /\[Object\]|more items|Public example/);
+  for (let i = 0; i < targets.length; i++) {
+    assert.ok(result.stdout.includes("name: 'demo-" + i + "'"));
+    assert.ok(result.stdout.includes("version: '1.2." + i + "'"));
+  }
 });
 
 test("custom targets map to exact MCP arguments, independent of the eleven fixed samples", () => {
