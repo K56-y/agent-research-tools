@@ -23,6 +23,24 @@ Stop after the demo. No network, wallet, quote or payment is needed.
 3. If either snapshot has `exists: false`, NXDOMAIN, an inconclusive result or a CNAME, mark all three comparisons unverified. Otherwise compare `records.a` and `records.ns` as sets. Compare `records.mx` by host **and priority**. Ignore row order. A null MX explicitly declines mail. A missing MX is inconclusive for mail delivery. Check `coverage` for each type. Results show up to eight entries per type. Mark missing coverage, incomplete or truncated records and uncertain comparisons as unverified. Never infer a removal from partial data.
 4. Report the hostname, both times, planned changes, unexpected changes and what remains unverified. These observations cannot establish global propagation, mail delivery or website health. Stop if this answers the question.
 
+### Optional local command and MCP sample
+
+If the user allows local execution, review [the bundled script](scripts/dns-review.mjs) first. Run from the folder containing `SKILL.md` with Node.js 20 or later and the two selected files. The fictional example below exits 2 with changes to MX, NS and A. Never download or execute code without permission.
+
+```sh
+node scripts/dns-review.mjs examples/before.json examples/after.json --json
+```
+
+For the user's own files, keep an earlier and a later result for the same name.
+
+```sh
+node scripts/dns-review.mjs before.json after.json --json
+```
+
+Exit 0 means all three record types were verified and unchanged. Exit 2 means REVIEW (changed, unverified or fictional). Exit 64 means invalid input. Default and `--json` output omit names and values. Avoid `--memo` in shared logs because it includes individual records.
+
+If the user specifically asks to use the connected Domain Intel MCP for a demo, choose `compare-dns-changes`. Read only `domain-intel://sample/dns-before.json` and `domain-intel://sample/dns-after.json` and stop. No live lookup or paid tool is needed.
+
 ## Capture a free check before or after the move
 
 Only on request, get permission to send **one public hostname** to Domain Intel and its DNS resolver. Reject IPs, private names, credentials, paths, queries and fragments. Never send private files or secrets. Disable automatic payments.

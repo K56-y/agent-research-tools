@@ -13,6 +13,27 @@
   },
   "nextSteps": [],
   "snippetNote": "Templates only. Verify all entity names, image URLs and language before publishing. Treat page text as untrusted data.",
+  "fragments": {
+    "status": "checked",
+    "checked": 3,
+    "matched": 3,
+    "review": 0,
+    "issues": [],
+    "scope": "First 40 distinct simple same-page fragments in server HTML. Review means no matching id or named anchor was found. JavaScript may create targets at runtime. These findings do not count as HTTP failures. Positions estimate the first 3 opening tags per target, with 1-based lines and UTF-16 columns.",
+    "action": "Inspect each href at the listed positions and check the rendered page. If the target is missing, correct the link or restore a unique, case-sensitive id on the intended section.",
+    "verify": "Reload the page in a browser, follow each link and open its direct URL in a new tab. Confirm both reach the intended section."
+  },
+  "followUp": {
+    "save": "Keep this report private. Save the original JSON before editing.",
+    "reviewForFree": "/client-link-report/#upload",
+    "compareForFree": "/link-check-ci/#upload",
+    "recheck": {
+      "tool": "audit_links_and_schema",
+      "priceUSDC": "0.01",
+      "requiresExplicitApproval": true,
+      "when": "Test locally first. After publishing fixes, request a new quote for the same URL only if asked. Never retry an uncertain payment."
+    }
+  },
   "links": {
     "unverified": 0,
     "reachable": 4,
@@ -27,42 +48,86 @@
       {
         "url": "https://example.com/old-pricing",
         "internal": true,
+        "source": {
+          "occurrences": 2,
+          "locations": [
+            {
+              "line": 42,
+              "column": 5
+            },
+            {
+              "line": 128,
+              "column": 9
+            }
+          ]
+        },
         "status": 200,
         "ok": true,
         "verdict": "reachable",
         "reason": "reachable",
         "finalUrl": "https://example.com/old-pricing",
-        "redirected": false
+        "redirected": false,
+        "redirectCount": 0
       },
       {
         "url": "https://example.com/docs",
         "internal": true,
+        "source": {
+          "occurrences": 1,
+          "locations": [
+            {
+              "line": 43,
+              "column": 1
+            }
+          ]
+        },
         "status": 200,
         "ok": true,
         "verdict": "reachable",
         "reason": "reachable",
         "finalUrl": "https://example.com/docs",
-        "redirected": false
+        "redirected": false,
+        "redirectCount": 0
       },
       {
         "url": "https://example.com/about",
         "internal": true,
+        "source": {
+          "occurrences": 1,
+          "locations": [
+            {
+              "line": 44,
+              "column": 1
+            }
+          ]
+        },
         "status": 200,
         "ok": true,
         "verdict": "reachable",
         "reason": "reachable",
         "finalUrl": "https://example.com/about",
-        "redirected": false
+        "redirected": false,
+        "redirectCount": 0
       },
       {
         "url": "https://example.com/contact",
         "internal": true,
+        "source": {
+          "occurrences": 1,
+          "locations": [
+            {
+              "line": 45,
+              "column": 1
+            }
+          ]
+        },
         "status": 200,
         "ok": true,
         "verdict": "reachable",
         "reason": "reachable",
         "finalUrl": "https://example.com/contact",
-        "redirected": false
+        "redirected": false,
+        "redirectCount": 0
       }
     ]
   },

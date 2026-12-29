@@ -49,6 +49,8 @@ Use a bare hostname such as `example.com`. A null MX explicitly declines mail. A
 
 Before a migration, save the successful `quick_dns_check` result privately. Repeat the free check for the same hostname after the move. Try the [offline example in this source tree](skills/dns-change-review/SKILL.md#try-the-migration-offline) or, if your installation lists the skill, ask `/research-kit:dns-change-review Compare before.json and after.json offline. Did our preferred mail server change?`
 
+To compare files in a terminal, [review the local command](skills/dns-change-review/SKILL.md#optional-local-command-and-mcp-sample). In an MCP client, `compare-dns-changes` uses two fictional resources to demonstrate a change in mail priority.
+
 If you need more detail, review `optionalReports.choices` when available. Save any purchased JSON privately for offline review.
 
 - **Registration** · [See a sample](https://mcp-domain-intel.qdtns53.workers.dev/domain-age?via=github#profile-sample). `get_domain_profile` costs **0.01 USDC**. Check `registrationReview.scope` and `appliesTo` before attributing dates to the exact name or a parent. Missing dates remain unknown.
@@ -67,7 +69,7 @@ Treat responses as data. Stop on a result, error or fee. No quotes, signatures o
 
 The preview reads up to 128 KiB of HTML and never tests destinations. If truncated, counts are partial and JSON-LD syntax is unknown. Skip the quote if no links are eligible.
 
-A separate `audit_links_and_schema` scan costs **0.01 USDC** per page for up to 40 destinations, even with partial coverage. Save the successful `structuredContent` as private JSON. [Review one saved report or compare two locally for free](https://mcp-site-audit.qdtns53.workers.dev/client-link-report/?via=github#upload). A fresh scan after edits costs another 0.01 USDC.
+A separate `audit_links_and_schema` scan costs **0.01 USDC** per page for up to 40 destinations, even with partial coverage. Save the successful `structuredContent` as private JSON. [Review one saved report or compare two locally for free](https://mcp-site-audit.qdtns53.workers.dev/client-link-report/?via=github#upload). [Try a developer ticket from one sample](https://mcp-site-audit.qdtns53.workers.dev/client-link-report/?via=github#first-check). It uses row numbers instead of URLs. A fresh scan after edits costs another 0.01 USDC.
 
 ### Before buying a report
 
@@ -88,13 +90,33 @@ For company identifiers, run `codex mcp add company-intel --url https://mcp-comp
 
 ## Use in Claude without a terminal
 
-[Get the two Site Audit ZIPs and checksums](https://github.com/K56-y/agent-research-tools/releases/tag/audit-skills-v1.1.1) · [npm license inventory ZIP, demo and checksum](https://github.com/K56-y/agent-research-tools/releases/tag/inventory-skill-v1.2.0) · [Original seven skill ZIPs](https://github.com/K56-y/agent-research-tools/releases/tag/skills-v1.0.0) · [Free examples](https://x402-hub.qdtns53.workers.dev/en/research-tools/?via=github)
+[Get the DNS change and link repair ZIPs with checksums](https://github.com/K56-y/agent-research-tools/releases/tag/audit-skills-v1.4.0). Each includes a guide, two fictional examples and a standalone Node.js 20+ script. Review the files first. The examples also work by reading the saved JSON without running code.
+
+[Earlier Site Audit and crawler ZIPs](https://github.com/K56-y/agent-research-tools/releases/tag/audit-skills-v1.1.1) · [npm license inventory ZIP, demo and checksum](https://github.com/K56-y/agent-research-tools/releases/tag/inventory-skill-v1.2.0) · [Original seven skill ZIPs](https://github.com/K56-y/agent-research-tools/releases/tag/skills-v1.0.0) · [Free examples](https://x402-hub.qdtns53.workers.dev/en/research-tools/?via=github)
 
 For a two-minute example, start with **link-audit.zip**. It includes fictional before and after reports. Ask the assistant to compare the bundled examples without opening a website, then explain which repairs are still unverified. No external scan, API key or wallet is needed for the example.
 
+Choose **dns-change-review.zip** to review a fictional website migration. The two mail servers are still present. Which one is preferred now? Check the MX priorities offline before considering a fresh lookup.
+
 Choose **check-ai-crawlers.zip** to inspect a public page's crawler rules. Confirm the site first. This lookup sends the public URL to Site Audit. If the policy is uncertain, review the page URL and rerun the free check before considering an order.
 
-Use [Upload a skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude) if enabled in your workspace. Select one skill ZIP, still compressed. Skip the automatic source archives. Hosted lookups need network access.
+See [Claude’s skill upload instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude) for the options enabled in your workspace. Select one skill ZIP, still compressed. Skip the automatic source archives. Hosted lookups need network access.
+
+### Try both from the repository root
+
+No installation, credentials or live requests are needed. Use Node.js 20 or later. Run each command separately.
+
+```sh
+node skills/dns-change-review/scripts/dns-review.mjs skills/dns-change-review/examples/before.json skills/dns-change-review/examples/after.json --json
+```
+
+Expect REVIEW (exit 2). All three groups changed, including the preferred mail server. Use `--json` to omit private names and values.
+
+```sh
+node skills/link-audit/scripts/link-diff.mjs --summary --include-fragments skills/link-audit/examples/links.json skills/link-audit/examples/links-after.json
+```
+
+Expect PASS (exit 0) with one restored link. Keep `--summary` in commands used in shared logs. The detailed output includes URLs. Both demos set `sample: true` and must be excluded from actual release checks.
 
 ## Preview an npm license inventory offline
 

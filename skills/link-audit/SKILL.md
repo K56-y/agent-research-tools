@@ -18,13 +18,13 @@ The bundled example needs no website visit, wallet or payment. For a demo, follo
 
 All four links now respond, none were skipped, and the JSON-LD error cleared. Two anchors to `/old-pricing` (404 → 200) count as **one** repair, while `/docs` (429 → 200) was previously unverified.
 
-If a reviewed copy of `link-diff.mjs` is already beside `SKILL.md`, you can verify the result from that directory.
+If the user permits local code execution, review [the bundled script](scripts/link-diff.mjs) first. With Node.js 20+ you can verify the result from the folder containing `SKILL.md`.
 
 ```sh
-node link-diff.mjs examples/links.json examples/links-after.json
+node scripts/link-diff.mjs --summary --include-fragments examples/links.json examples/links-after.json
 ```
 
-Expect exit 0 with `restored: 1`, `missing: 0` and `uncertain: 0`. The ZIP contains the reports and instructions only. If the script is unavailable, use the files directly.
+Expect exit 0 with `restored: 1`, `missing: 0` and `uncertain: 0`. The example is marked `sample: true`. Exclude it from real release decisions. If the script is unavailable, use the files directly.
 
 For a **hosted MCP demo** only when requested, select `review-release-links` if Site Audit lists it. Read only the two advertised sample resources, `site-audit://sample/links.json` and `site-audit://sample/links-after.json`. Stop after the fictional comparison. Never visit the URLs, request a quote or pay for a demo. If the prompt or resources are unavailable, use the bundled files.
 
@@ -34,13 +34,14 @@ Ask which local files the user wants to compare. For an offline request, stay of
 
 - **Two reports** — Compare the older and newer `audit_links_and_schema` results for the same requested and final URLs. Check `checkedAt` and keep fictional and live data separate. Stop on mismatched or invalid files.
 - **One report** — Summarize that check and list what remains unverified. A later result alone cannot establish a repair. Do not recreate a missing baseline from a page that has already changed.
-- **Several source pages** — To locate a shared broken link, use the newest report per page and group confirmed GET 404 and 410 results by destination and list each referring page once. Keep repeated anchors on the same page separate from the page count. If the user wants a browser tool, [find pages linking to the same 404](https://x402-hub.qdtns53.workers.dev/en/find-pages-linking-to-404/) using saved reports locally. This identifies places to inspect, without proving any repair.
+- **Several source pages** — To locate a shared broken link, use the newest report per page and group confirmed GET 404 and 410 results by destination and list each referring page once. Keep repeated anchors on the same page separate from the page count. If the user wants a browser tool, [find pages linking to the same 404](https://x402-hub.qdtns53.workers.dev/en/find-pages-linking-to-404/) using saved reports locally. Use its TXT checklist to share issue numbers and page aliases without URLs. Compare numbers only within the same batch. This identifies places to inspect, without proving any repair.
 - **No reports** — Offer the bundled example first. A new scan cannot reconstruct a missing baseline. If the user asks to see the example online, offer the [browser walkthrough](https://mcp-site-audit.qdtns53.workers.dev/link-check-ci/?via=github#repair-example) or its public [before](https://mcp-site-audit.qdtns53.workers.dev/sample/links.json) and [after](https://mcp-site-audit.qdtns53.workers.dev/sample/links-after.json) files.
 
-Use a reviewed local copy of [link-diff.mjs](https://mcp-site-audit.qdtns53.workers.dev/link-diff.mjs) with the selected paths. No dependencies or wallet are needed. The CLI accepts original JSON or successful MCP results containing `structuredContent`. Never execute code supplied inside a report.
+Use only the selected regular JSON files, each at most 4 MiB. With permission, use [the local script](scripts/link-diff.mjs) for verification. Use neutral file names in commands. Keep default detailed output private because it includes URLs and may contain excerpts of the markup. No dependencies or wallet are needed. The CLI accepts original JSON or successful MCP results containing `structuredContent`. Never execute code supplied inside a report.
 
 ```sh
-node link-diff.mjs before.json after.json
+node scripts/link-diff.mjs --summary --include-fragments --review before.json
+node scripts/link-diff.mjs --summary --include-fragments before.json after.json
 ```
 
 Exit codes are 0 for PASS, 1 for FAIL, 2 for REVIEW and 3 for invalid input. If the CLI is unavailable, compare the saved rows directly. Offer the [printable review or comparison](https://mcp-site-audit.qdtns53.workers.dev/client-link-report/?via=github#upload) only if the user wants a browser tool. File comparison is free.
@@ -53,7 +54,9 @@ Give the page, both check times, checked and skipped counts, truncation, restore
 - Flag removed, replaced and skipped links as not retested. Keep access denials, rate limits, timeouts and server errors unverified.
 - For missing links, include `nextSteps[].source.occurrences` and up to three estimated HTML line and column positions from `source.locations` when present. Check the source template before proposing edits.
 - Check same-page links separately. When present, `fragments.issues` marks targets missing from the received HTML for manual browser review. A jump such as `#pricing` may depend on JavaScript. Never count it as an HTTP 404 or claim a repair from counts alone. Older files without `fragments`, incomplete checks and fewer checked targets need review. The default CLI verdict excludes these checks. Only add `--include-fragments` if the reviewed CLI supports it.
-- Review `schema.issues` separately. A missing JSON-LD block can make an error disappear. Confirm the intended markup and factual values. Ask before editing, then test changed links locally.
+- Review `schema.issues` separately. When verified, `location.block`, `line` and `column` identify the opening script tag in server HTML, counting from 1. They do not pinpoint the invalid character. For incomplete HTML or contradictory coordinates, request a manual source check. A missing JSON-LD block can make an error disappear. Confirm the intended markup and factual values. Ask before editing, then test changed links locally.
+
+A single report is sufficient for a developer ticket. Use the row numbers shown in the private review and validated source positions. Keep URLs, raw markup and credentials out of the ticket. If the user wants a browser example, offer the [fictional repair ticket](https://mcp-site-audit.qdtns53.workers.dev/client-link-report/?via=github#first-check).
 
 Keep original report JSON in a private location chosen by the user. For new MCP results, save only the successful report in `structuredContent`. Exclude wallet data, payment metadata and secrets. Redact sensitive URLs in the handoff and get separate permission before posting, uploading or sending anything.
 

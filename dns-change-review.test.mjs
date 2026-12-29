@@ -54,6 +54,22 @@ test('fictional snapshots show a priority reversal without a mail host change', 
   assert.ok(skill.includes('`backup.example.com` at 20 is now preferred'));
 });
 
+test('offline review guidance agrees with the MCP resources and current link sample', () => {
+  for (const value of ['dns-review.mjs before.json after.json --json', 'Exit 2 means REVIEW',
+    'Exit 64 means invalid input', 'compare-dns-changes', 'domain-intel://sample/dns-before.json',
+    'domain-intel://sample/dns-after.json', 'Never download or execute code without permission'])
+    assert.ok(skill.includes(value), value);
+  for (const file of ['links', 'links-after']) {
+    const sample = JSON.parse(read('./skills/link-audit/examples/' + file + '.json'));
+    assert.equal(sample.sample, true);
+    assert.equal(sample.url, 'https://example.com/');
+    if (file === 'links') assert.deepEqual(sample.schema.issues[0].location, {block:1, line:10, column:1});
+    else assert.deepEqual(sample.schema.issues, []);
+  }
+  assert.match(linkSkill, /opening script tag/);
+  assert.match(linkSkill, /within the same batch/);
+});
+
 test('optional reports match the offline quote catalog and require separate approval', () => {
   const paid = skill.split('## Optional reports')[1];
   for (const name of ['get_domain_profile', 'audit_domain_security']) {
