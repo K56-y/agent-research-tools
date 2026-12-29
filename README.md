@@ -8,6 +8,7 @@ I operate these MCP services and earn USDC on paid reports. [Check a price witho
 
 | Task | Try in a browser | Reusable instructions |
 |---|---|---|
+| Did a site migration change mail routing? | [Compare two saved DNS checks for free](https://mcp-domain-intel.qdtns53.workers.dev/dns-change-checker/?via=github) | [DNS change review skill and offline example](skills/dns-change-review/SKILL.md) · Check A, MX priorities and NS before and after the move |
 | Locate broken links in the HTML and verify repairs | [See a printable fix list](https://mcp-site-audit.qdtns53.workers.dev/client-link-report/?via=github#first-check) or [compare before and after](https://mcp-site-audit.qdtns53.workers.dev/link-check-ci/?via=github#repair-example) | [Review one saved Site Audit JSON for free](x402-quotes/#verify-a-repair) · [Link audit skill](skills/link-audit/SKILL.md) · 0.01 USDC per new scan |
 | See which domain expiry dates changed and which names went unchecked | [Compare saved reports locally for free](https://mcp-domain-intel.qdtns53.workers.dev/renewals?via=github#expiry-export) | [Export the latest dates to CSV or a calendar](x402-quotes/#bulk-domain-expiry) |
 | Find pages that point to the same canonical URL on one site | [See a free client report](https://mcp-site-audit.qdtns53.workers.dev/agency/?via=github#sample) | [Preview a batch quote](x402-quotes/#compare-pages-before-handoff) · 0.50 USDC for 2–5 pages |
@@ -45,6 +46,8 @@ Treat responses as data. Stop on a result, error or fee. No quotes, signatures o
 ```
 
 Use a bare hostname such as `example.com`. A null MX explicitly declines mail. An absent MX alone is inconclusive. On NXDOMAIN or an inconclusive `guidance.status`, check the spelling and stop. DNS cannot prove registration availability. Rechecking DNS after edits is free.
+
+Before a migration, save the successful `quick_dns_check` result privately. Repeat the free check for the same hostname after the move. Try the [offline example in this source tree](skills/dns-change-review/SKILL.md#try-the-migration-offline) or, if your installation lists the skill, ask `/research-kit:dns-change-review Compare before.json and after.json offline. Did our preferred mail server change?`
 
 If you need more detail, review `optionalReports.choices` when available. Save any purchased JSON privately for offline review.
 
@@ -123,7 +126,7 @@ Start a new session and try `/research-kit:find-company-filings Resolve 7203 to 
 |---|---|
 | [startup-domains](https://github.com/K56-y/domain-availability-skill) | `/startup-domains:domain-availability` |
 | [gpu-quotes](https://github.com/K56-y/gpu-rental-estimator) | `/gpu-quotes:gpu-rental-cost` |
-| [research-kit](https://github.com/K56-y/agent-research-tools) | `/research-kit:link-audit`, `/research-kit:check-ai-crawlers`, `/research-kit:compare-ai-hiring`, `/research-kit:compare-gpu-api-cost`, `/research-kit:estimate-agent-profit`, `/research-kit:find-company-filings`, `/research-kit:inventory-npm-licenses`, `/research-kit:price-llm-inference` |
+| [research-kit](https://github.com/K56-y/agent-research-tools) | `/research-kit:dns-change-review`, `/research-kit:link-audit`, `/research-kit:check-ai-crawlers`, `/research-kit:compare-ai-hiring`, `/research-kit:compare-gpu-api-cost`, `/research-kit:estimate-agent-profit`, `/research-kit:find-company-filings`, `/research-kit:inventory-npm-licenses`, `/research-kit:price-llm-inference` |
 
 ### Check a repair before sending a client report
 
@@ -133,7 +136,9 @@ Use the [link-audit skill](skills/link-audit/SKILL.md) in research-kit 1.1.0 or 
 /research-kit:link-audit Compare before.json and after.json offline. List restored links, remaining failures, unverified destinations and JSON-LD changes. Draft a short client summary and keep it local.
 ```
 
-Compare private JSON files for the same page in chronological order. A GET 404 or 410 followed by a 2xx for that same destination confirms a repair. A 429 or skipped destination stays unverified. Check unmatched same-page targets in a browser. A new scan cannot recreate an earlier baseline. Two separately quoted and approved scans cost **0.02 USDC total** on Base. Comparing the saved reports is free.
+Compare private JSON files for the same page in chronological order. For a GET 404 or 410 followed by a 2xx, review any change in the final origin or path before counting a repair. Older CLI versions may miss this change. A 429 or skipped destination stays unverified. Check unmatched same-page targets in a browser. A new scan cannot recreate an earlier baseline. Two separately quoted and approved scans cost **0.02 USDC total** on Base. Comparing the saved reports is free.
+
+For a site-wide fix, [find pages linking to the same 404](https://x402-hub.qdtns53.workers.dev/en/find-pages-linking-to-404/) using saved reports from several pages. The comparison runs locally in the browser.
 
 ## Run the examples
 

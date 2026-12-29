@@ -1,0 +1,20 @@
+{
+  "sample": true,
+  "tool": "quick_dns_check",
+  "domain": "example.com",
+  "checkedAt": "2026-12-01T09:00:00.000Z",
+  "exists": true,
+  "records": {
+    "a": ["192.0.2.10"],
+    "mx": [
+      { "priority": 10, "host": "mail.example.com" },
+      { "priority": 20, "host": "backup.example.com" }
+    ],
+    "ns": ["ns1.old.example.com", "ns2.old.example.com"]
+  },
+  "coverage": {
+    "a": { "complete": true, "truncated": false, "cname": false },
+    "mx": { "complete": true, "truncated": false, "cname": false },
+    "ns": { "complete": true, "truncated": false, "cname": false }
+  }
+}
