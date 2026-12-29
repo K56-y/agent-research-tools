@@ -21,7 +21,9 @@ Use one method. Disable redirects and automatic payment. Stop if asked to pay. T
 2. If unknown, withhold crawler verdicts. Do not request a quote, signature, payment or payment retry. For `robots_unverified`, ask the user to check whether robots.txt is accessible or intentionally absent. For `origin_redirect`, the companion files changed origin. This does not establish where the page lands. In every case, ask the user to open the page manually and confirm the final authorized public URL. Never infer a new target. With permission, repeat only the free `quick_ai_bot_check` on the confirmed URL. If still uncertain, stop.
 3. Otherwise compare `aiBots[].pathAllowed` with `rootAllowed` in the same response for each relevant bot. Use `searchPreview[].pathAllowed` for search crawlers. A null value means unknown. Explain that a missing policy or an allow rule cannot prove visits or indexing. Stop when this answers the question.
 
-For a separate link question, only on explicit request and approval of the public URL, use the free MCP tool `preview_link_audit` with the same argument. It fetches the first 128 KiB of page HTML, counts internal and external links and checks JSON-LD syntax. If `htmlTruncated` is true, JSON-LD is unknown. No destinations were tested (`links.checked = 0`). Stop after the preview, including if unavailable.
+For a separate link question, offer the `review-release-links` MCP prompt if listed. Choose the fictional demo or compare saved reports locally before considering a live lookup. Never upload reports.
+
+Only on explicit request and approval of the final public page on the default port, call the free MCP tool `preview_link_audit` once with the same argument. It reads the first 128 KiB of HTML, counts internal and external links and checks JSON-LD syntax. If `htmlTruncated` is true, counts are partial and JSON-LD is unknown. No destinations were tested (`links.checked = 0`). Stop after the preview. Skip the quote if unavailable or no links are eligible.
 
 ## Optional paid reports
 
@@ -38,6 +40,6 @@ Only if the user explicitly requests a new report after a verified result, confi
 2. Show the tool, exact input, endpoint, recipient, network and fee. Require explicit approval for **one** charge before the user signs with a configured x402 client. Without a wallet or approval, return only the free result.
 3. Never request secrets, transfer directly or retry a payment. If settlement is uncertain, stop and check the receipt.
 
-After edits, recheck the approved path for free with permission. Ask separately before sharing any results externally.
+After edits, recheck crawler rules or preview link counts for free with permission. A new destination scan requires its own unsigned quote and approval for another 0.01 USDC, even with partial coverage. Two approved scans cost 0.02 USDC total. Keep successful `structuredContent` private and [compare saved link reports locally for free](https://mcp-site-audit.qdtns53.workers.dev/client-link-report/?via=github#upload). Ask separately before sharing any results externally.
 
 [Browser walkthrough](https://mcp-site-audit.qdtns53.workers.dev/check-gptbot-claudebot/?via=skill)

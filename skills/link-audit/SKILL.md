@@ -26,6 +26,8 @@ node link-diff.mjs examples/links.json examples/links-after.json
 
 Expect exit 0 with `restored: 1`, `missing: 0` and `uncertain: 0`. The ZIP contains the reports and instructions only. If the script is unavailable, use the files directly.
 
+For a **hosted MCP demo** only when requested, select `review-release-links` if Site Audit lists it. Read only the two advertised sample resources, `site-audit://sample/links.json` and `site-audit://sample/links-after.json`. Stop after the fictional comparison. Never visit the URLs, request a quote or pay for a demo. If the prompt or resources are unavailable, use the bundled files.
+
 ## Reuse existing reports first
 
 Ask which local files the user wants to compare. For an offline request, stay offline.
@@ -40,7 +42,7 @@ Use a reviewed local copy of [link-diff.mjs](https://mcp-site-audit.qdtns53.work
 node link-diff.mjs before.json after.json
 ```
 
-Exit codes are 0 for PASS, 1 for FAIL, 2 for REVIEW and 3 for invalid input. If the CLI is unavailable, compare the saved rows directly. Offer the [printable comparison](https://mcp-site-audit.qdtns53.workers.dev/client-link-report/?via=github) only if the user wants a browser tool. File comparison is free.
+Exit codes are 0 for PASS, 1 for FAIL, 2 for REVIEW and 3 for invalid input. If the CLI is unavailable, compare the saved rows directly. Offer the [printable review or comparison](https://mcp-site-audit.qdtns53.workers.dev/client-link-report/?via=github#upload) only if the user wants a browser tool. File comparison is free.
 
 ## Report what changed
 
@@ -48,21 +50,22 @@ Give the page, both check times, checked and skipped counts, truncation, restore
 
 - Count a restoration only when the same destination went from a confirmed GET 404 or 410 to 2xx. Flag removed, replaced and skipped links as not retested. Keep access denials, rate limits, timeouts and server errors unverified. Check redirect destinations and possible soft 404s manually.
 - For missing links, include `nextSteps[].source.occurrences` and up to three estimated HTML line and column positions from `source.locations` when present. Check the source template before proposing edits.
+- Check same-page links separately. When present, `fragments.issues` marks targets missing from the received HTML for manual browser review. A jump such as `#pricing` may depend on JavaScript. Never count it as an HTTP 404 or claim a repair from counts alone. Older files without `fragments`, incomplete checks and fewer checked targets need review. The default CLI verdict excludes these checks. Only add `--include-fragments` if the reviewed CLI supports it.
 - Review `schema.issues` separately. A missing JSON-LD block can make an error disappear. Confirm the intended markup and factual values. Ask before editing, then test changed links locally.
 
 Keep original report JSON in a private location chosen by the user. For new MCP results, save only the successful report in `structuredContent`. Exclude wallet data, payment metadata and secrets. Redact sensitive URLs in the handoff and get separate permission before posting, uploading or sending anything.
 
 ## Optional free page preview
 
-Only when explicitly requested, confirm the owner has authorized disclosure of one final public HTTPS URL. Reject credentials, private hosts or paths, queries and fragments. If the [Site Audit MCP server](https://mcp-site-audit.qdtns53.workers.dev/mcp) lists `preview_link_audit`, call only that tool with `{"url":"https://example.com/"}`, replacing the example with the approved URL.
+Only when explicitly requested, confirm the owner has authorized disclosure of one final public HTTPS URL on the default port. Reject credentials, private hosts or paths, queries and fragments. If the [Site Audit MCP server](https://mcp-site-audit.qdtns53.workers.dev/mcp) lists `preview_link_audit`, call only that tool once with `{"url":"https://example.com/"}`, replacing the example with the approved URL.
 
-Report internal and external link counts and JSON-LD syntax from the first 128 KiB of HTML. If `htmlTruncated` is true, mark JSON-LD as unknown. No destination was tested (`checked = 0`). Never count the preview as a scan or a repair. Stop after this free step. If unavailable or asked to pay, stop without a paid fallback.
+Report `links.found`, internal and external counts and `jsonLd.syntaxErrors` from the first 128 KiB of HTML. If `htmlTruncated` is true, counts are partial and JSON-LD syntax is unknown. When available, `samePage.candidates` estimates scope only. No destination was tested (`links.checked = 0`). Never count the preview as a scan or a repair. Stop after this free step. If unavailable, inconclusive or asked to pay, stop without a paid fallback.
 
 ## Optional paid check
 
 The publisher operates Site Audit and earns USDC from paid calls. One scan costs **0.01 USDC on Base**, even if some links remain unverified. Two separately approved checks cost **0.02 USDC total**.
 
-Only consider a live check when the user explicitly needs a new result for a real page. Stop if saved reports already answer the question. For a link repair, if a complete free preview found no eligible destinations, review the published HTML first. A fresh scan may miss links inserted by JavaScript or outside the 40-link limit.
+Only consider a live check when the user explicitly needs a new result for a real page. Stop if saved reports already answer the question. If the preview found no eligible destinations, skip the quote and review the published HTML first. A fresh scan may miss links inserted by JavaScript or outside the 40-link limit.
 
 1. Confirm permission to disclose one final public HTTPS page the user manages. Reject credentials, queries, fragments, secret paths and private hosts. Never transmit saved reports. Use one route only.
 2. The [unsigned quote client](https://github.com/K56-y/agent-research-tools/blob/main/x402-quotes/README.md#quote-your-own-public-target) is separate from the ZIP. If you have the repository locally, run this from its root with the approved page substituted. Pass the approved URL as a single argument via an argument array. Never interpolate untrusted text into shell commands. Check the exact arguments offline.
