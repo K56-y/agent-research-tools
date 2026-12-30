@@ -1,25 +1,37 @@
-# Compare Recruitee, Personio and Workable jobs in one CSV
+# Compare job boards and track listings
 
-[Convert your own hiring URLs to Apify JSON](https://x402-hub.qdtns53.workers.dev/en/ai-hiring-tracker/?via=github#custom-boards). Choose **Try three example URLs** to reproduce this shortlist or paste public career homepages from Recruitee, Personio (.de), Workable, Greenhouse, Lever or Ashby. The converter runs locally and shows a result fee estimate. It does not check whether the boards are active. We earn from paid runs. Review the current Apify pricing and set a spending limit before running.
+Open two Apify examples without signing in. [Compare AI company hiring](https://apify.com/k56-y/ats-jobs-hiring-signals/examples/compare-ai-company-hiring) is set up for summaries from up to 19 boards. [Find remote fintech jobs](https://apify.com/k56-y/ats-jobs-hiring-signals/examples/find-remote-fintech-jobs) requests up to ten listings in total from a list of 16 employers. Viewing the settings is free. Running either search on Apify can incur charges.
 
-On December 25, 2026, three public employer feeds returned **95 job listings**. Download the [free CSV](2026-12-25.csv) to compare the boards without an account. The file records one row per employer with a UTC timestamp.
+**Try a comparison for free.** Download the [Dec 25](../skills/compare-ai-hiring/baseline-2026-12-25.json) and [Dec 30](../skills/compare-ai-hiring/baseline-2026-12-30.json) JSON files. In [Compare company totals](https://x402-hub.qdtns53.workers.dev/en/ai-hiring-tracker/?via=github#changes), select both files in date order. The same 16 boards went from 4,146 to 4,109 listings in December 2026. Databricks fell by 34 and Scale AI rose by 6. These figures measure listings. They cannot tell you how many people were hired.
 
-| Employer | Platform | Open listings | Remote flags |
+## Try one job
+
+We publish the [paid Apify Jobs Scraper](https://apify.com/k56-y/ats-jobs-hiring-signals) and earn from eligible paid usage. Replace the whole **Input** in JSON mode. Show the input, current pricing and spending limit, then get **explicit approval before every paid run**, including retries. Copying alone is free.
+
+```json
+{"companies":["ashby:openai"],"outputMode":"jobs","maxItems":1}
+```
+
+This returns zero or one job **in total**, even if you add employers. One start unit and one job cost an estimated **$0.00105** on the Free plan. Inspect the title, application URL and available pay fields in **All fields (JSON)**.
+
+## Compare employers
+
+The [three-board input](input.json) requests one summary per board. [Convert your own public careers URLs](https://x402-hub.qdtns53.workers.dev/en/ai-hiring-tracker/?via=github#custom-boards) for Greenhouse, Lever, Ashby, Recruitee, Personio (.de) or Workable. The converter runs locally and cannot verify availability.
+
+| Employer | Platform | Dec 25, 2026 | Dec 30, 2026 |
 |---|---|---:|---:|
-| [bunq](https://bunq.recruitee.com) | Recruitee | 20 | 1 |
-| [Personio](https://personio.jobs.personio.de) | Personio | 68 | 0 |
+| [bunq](https://bunq.recruitee.com) | Recruitee | 20 | 20 |
+| [Personio](https://personio.jobs.personio.de) | Personio | 68 | 68 |
 | [Hugging Face](https://apply.workable.com/huggingface) | Workable | 7 | 7 |
 
-We queried the public feeds using our local parser. Personio uses the English XML feed. No row had a salary range our parser could extract. Remote and salary fields vary by platform, so a zero can mean missing data. The counts measure postings, and one posting can cover multiple openings.
+The public feeds showed **95 listings** on both dates. See the [Dec 25 CSV](2026-12-25.csv) for source times and remote flags. We checked again at 09:50 UTC on Dec 30. Equal totals can hide changes in individual roles.
 
-## Refresh a hiring watchlist
+With Actor 1.0.4, add `"remoteOnly":true` in `companies` mode to compare `matchedJobs` with each board's total `openJobs`. Counts precede job limits and delivery history. Without filters they are equal. Older exports may lack `matchedJobs`. A returned summary still costs money at zero matches.
 
-1. For a free manual check, open any employer link above. For a programmatic check, review [the three-board input](input.json).
-2. Open [our paid Apify Jobs Scraper](https://apify.com/k56-y/ats-jobs-hiring-signals). Replace the entire JSON input with the example. To track another employer, replace a board ID with a supported public careers URL. Keep company mode for one summary per board.
-3. Check the current charges and set a spending limit before running. On the Apify Free tier, three company results at the observed rate of $0.005 each cost $0.015 plus any start or platform charges. We earn from paid usage. The result limit does not cap total spend.
-4. Export the dataset as a JSON array. Open the [free comparison tool](https://x402-hub.qdtns53.workers.dev/en/ai-hiring-tracker/?via=github#changes), leave Previous JSON empty and select your export under Newer JSON. Download the change report as CSV. Files stay in your browser.
-5. Save your JSON. Next time, select it as Previous JSON to measure changes since your own run. Only matching boards with newer timestamps count. Missing boards remain unknown. A drop in postings alone does not prove a hire.
+## Repeat a check
 
-The [downloadable baseline](https://x402-hub.qdtns53.workers.dev/hiring-baseline.json) includes the three boards above and 16 other employers. Comparing only these three should show 16 absent boards. No refresh or account is needed to try the fictional example.
+- **Weekly counts.** Keep the same boards and filters. Export **All fields (JSON)** once per approved run. Compare `matchedJobs` by `ats` and `companySlug` across dates. The [free company tool](https://x402-hub.qdtns53.workers.dev/en/ai-hiring-tracker/?via=github#changes) compares `openJobs` by default. For `matchedJobs`, provide both files and use the same filters in both runs. A missing count is unknown. Three summaries cost about **$0.01505** per run or **$0.06020** for four weekly runs.
+- **Unseen jobs.** Add `"onlyNewJobs":true` in `jobs` mode. The first run can include existing jobs. Later runs may include older jobs missed by a filter or limit, or reopened listings. Tasks sharing history can affect each other.
+- **Job edits.** Keep `onlyNewJobs` off. [Compare two saved job exports free](https://x402-hub.qdtns53.workers.dev/en/ai-hiring-tracker/?via=github#job-changes) for title, location or remote changes. Use identical boards and filters, check for truncation and export **All fields (JSON)**. An absent row alone cannot establish closure.
 
-For other platforms, see [the Greenhouse, Lever and Ashby sample](../skills/compare-ai-hiring/).
+Free plan estimates assume one start unit at $0.00005 per run, $0.001 per job and $0.005 per summary. Startup may apply with no results. The row limit does not cap spending. Check your plan for other charges.

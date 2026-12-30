@@ -1,0 +1,114 @@
+[
+  {
+    "type": "company-summary",
+    "ats": "ashby",
+    "companySlug": "openai",
+    "openJobs": 875,
+    "checkedAt": "2026-12-30T09:49:58.183Z"
+  },
+  {
+    "type": "company-summary",
+    "ats": "greenhouse",
+    "companySlug": "anthropic",
+    "openJobs": 735,
+    "checkedAt": "2026-12-30T09:50:02.069Z"
+  },
+  {
+    "type": "company-summary",
+    "ats": "greenhouse",
+    "companySlug": "databricks",
+    "openJobs": 685,
+    "checkedAt": "2026-12-30T09:50:04.372Z"
+  },
+  {
+    "type": "company-summary",
+    "ats": "ashby",
+    "companySlug": "harvey",
+    "openJobs": 323,
+    "checkedAt": "2026-12-30T09:50:04.614Z"
+  },
+  {
+    "type": "company-summary",
+    "ats": "lever",
+    "companySlug": "palantir",
+    "openJobs": 315,
+    "checkedAt": "2026-12-30T09:50:07.363Z"
+  },
+  {
+    "type": "company-summary",
+    "ats": "ashby",
+    "companySlug": "sierra",
+    "openJobs": 196,
+    "checkedAt": "2026-12-30T09:50:05.880Z"
+  },
+  {
+    "type": "company-summary",
+    "ats": "ashby",
+    "companySlug": "perplexity",
+    "openJobs": 153,
+    "checkedAt": "2026-12-30T09:50:02.758Z"
+  },
+  {
+    "type": "company-summary",
+    "ats": "greenhouse",
+    "companySlug": "scaleai",
+    "openJobs": 151,
+    "checkedAt": "2026-12-30T09:50:02.434Z"
+  },
+  {
+    "type": "company-summary",
+    "ats": "ashby",
+    "companySlug": "cohere",
+    "openJobs": 140,
+    "checkedAt": "2026-12-30T09:50:02.177Z"
+  },
+  {
+    "type": "company-summary",
+    "ats": "ashby",
+    "companySlug": "baseten",
+    "openJobs": 116,
+    "checkedAt": "2026-12-30T09:50:05.545Z"
+  },
+  {
+    "type": "company-summary",
+    "ats": "ashby",
+    "companySlug": "langchain",
+    "openJobs": 100,
+    "checkedAt": "2026-12-30T09:50:03.367Z"
+  },
+  {
+    "type": "company-summary",
+    "ats": "ashby",
+    "companySlug": "decagon",
+    "openJobs": 86,
+    "checkedAt": "2026-12-30T09:50:05.958Z"
+  },
+  {
+    "type": "company-summary",
+    "ats": "greenhouse",
+    "companySlug": "togetherai",
+    "openJobs": 84,
+    "checkedAt": "2026-12-30T09:50:04.979Z"
+  },
+  {
+    "type": "company-summary",
+    "ats": "ashby",
+    "companySlug": "modal",
+    "openJobs": 73,
+    "checkedAt": "2026-12-30T09:50:05.211Z"
+  },
+  {
+    "type": "company-summary",
+    "ats": "ashby",
+    "companySlug": "elevenlabs",
+    "openJobs": 67,
+    "checkedAt": "2026-12-30T09:50:03.119Z"
+  },
+  {
+    "type": "company-summary",
+    "ats": "ashby",
+    "companySlug": "pinecone",
+    "openJobs": 10,
+    "checkedAt": "2026-12-30T09:50:03.639Z"
+  }
+]
