@@ -1,0 +1,21 @@
+{
+  "citations": [
+    {
+      "metric": "guest_nights_yoy",
+      "period": "2025",
+      "region": "JP",
+      "unit": "percent",
+      "comparisonYear": 2024,
+      "published": "2026-02-27",
+      "value": -0.8
+    },
+    {
+      "metric": "occupancy_rate",
+      "period": "2026-10",
+      "region": "JP",
+      "unit": "percent",
+      "published": "2026-11-30",
+      "value": 66.1
+    }
+  ]
+}

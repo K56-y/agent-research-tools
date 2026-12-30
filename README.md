@@ -8,11 +8,12 @@ I operate these MCP services and earn USDC on paid reports. [Check a price witho
 
 | Task | Try in a browser | Reusable instructions |
 |---|---|---|
+| Recheck hotel occupancy and guest nights before publishing a Japan travel report | [Check up to 50 citations free](https://mcp-stat-revisions.qdtns53.workers.dev/?lang=en) | [Two real revisions, CSV, JSON and a free MCP check](japan-tourism-revisions/) · Optional HTTP report with sources for 0.10 USDC per changed batch |
 | Did a site migration change mail routing? | [Compare two saved DNS checks for free](https://mcp-domain-intel.qdtns53.workers.dev/dns-change-checker/?via=github) | [DNS change review skill and offline example](skills/dns-change-review/SKILL.md) · Check A, MX priorities and NS before and after the move |
 | Locate broken links in the HTML and verify repairs | [See a printable fix list](https://mcp-site-audit.qdtns53.workers.dev/client-link-report/?via=github#first-check) or [compare before and after](https://mcp-site-audit.qdtns53.workers.dev/link-check-ci/?via=github#repair-example) | [Review one saved Site Audit JSON for free](x402-quotes/#verify-a-repair) · [Link audit skill](skills/link-audit/SKILL.md) · 0.01 USDC per new scan |
 | See which domain expiry dates changed and which names went unchecked | [Compare saved reports locally for free](https://mcp-domain-intel.qdtns53.workers.dev/renewals?via=github#expiry-export) | [Export the latest dates to CSV or a calendar](x402-quotes/#bulk-domain-expiry) |
 | Find pages that point to the same canonical URL on one site | [See a free client report](https://mcp-site-audit.qdtns53.workers.dev/agency/?via=github#sample) | [Preview a batch quote](x402-quotes/#compare-pages-before-handoff) · 0.50 USDC for 2–5 pages |
-| Shortlist a startup domain | [Preview 12 names](https://mcp-domain-intel.qdtns53.workers.dev/company?via=github) or [check one .com for free](https://mcp-domain-intel.qdtns53.workers.dev/com?via=github) | [Quote a registry check](x402-quotes/wallet-mcp.md#twelve-domain-candidates) · 0.05 USDC for all 12 |
+| Shortlist a startup domain | [Preview 12 names](https://mcp-domain-intel.qdtns53.workers.dev/company?via=github), [check one .com](https://mcp-domain-intel.qdtns53.workers.dev/com?via=github) or [compare renewal costs locally](https://mcp-domain-intel.qdtns53.workers.dev/renewal-cost/?via=github) for free | [Quote a registry check](x402-quotes/wallet-mcp.md#twelve-domain-candidates) · 0.05 USDC for all 12 |
 | Import Japanese grant deadlines into a calendar | [Free J-Grants JSON to ICS](https://x402-hub.qdtns53.workers.dev/en/jgrants-calendar/?via=github) | [Search across Japanese funding topics](japan-research/#track-japanese-grant-deadlines) |
 | Preview x402 batch settlement for nine Apify Actors | [Unsigned requests and deposit terms](https://x402-hub.qdtns53.workers.dev/en/apify-x402/) | [Node.js quote reader](apify-inputs/#preview-an-apify-x402-quote-without-a-wallet) |
 | Compare Japanese developer articles about React | [Explore 20 React articles](https://x402-hub.qdtns53.workers.dev/en/qiita-vs-zenn/?via=github) | [MCP setup and offline comparison](japan-developer-trends/) |
@@ -193,9 +194,10 @@ Use Streamable HTTP. The following endpoints support read-only tools. Start with
 | https://mcp-oss-audit.qdtns53.workers.dev/mcp | `quick_vuln_check` | `{"ecosystem":"npm","name":"react","version":"18.3.1"}` |
 | https://mcp-site-audit.qdtns53.workers.dev/mcp | `preview_link_audit` | `{"url":"https://example.com/"}` |
 | https://mcp-company-intel.qdtns53.workers.dev/mcp | `resolve_company` | `{"q":"7203"}` |
+| https://mcp-stat-revisions.qdtns53.workers.dev/mcp | `check_citations` | [Two public citations](japan-tourism-revisions/citations.json) |
 
 Review the relevant SKILL.md before copying its directory to a compatible agent's skills folder. Each skill can also be read as a plain checklist.
 
 ## Costs and disclosure
 
-I operate the linked MCP services. The x402 examples cost 0.01–0.05 USDC per paid report on Base, except for the 0.50 USDC page comparison. Inspect the quote and authorize each purchase separately. The example script cannot sign or pay. The hosted calculator includes a labeled GPU rental referral link that may earn me a commission.
+I operate the linked MCP services. The eleven tools in the quote reader cost 0.01–0.05 USDC per paid report on Base, except for the 0.50 USDC page comparison. Japan tourism checks use a separate free MCP endpoint. The optional HTTP report costs 0.10 USDC per batch with confirmed changes. Inspect the quote and authorize each purchase separately. The example script cannot sign or pay. The hosted calculator includes a labeled GPU rental referral link that may earn me a commission.
