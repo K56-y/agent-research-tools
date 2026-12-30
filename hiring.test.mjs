@@ -67,6 +67,17 @@ test('each segment covers every board once and uses the same filter on both date
   assert.deepEqual(remote, [399,393]);
 });
 
+test('the quote uses one public metadata tool without any employer input or credentials', () => {
+  const endpoint='https://mcp.apify.com/?tools=fetch-actor-details';
+  for(const doc of [skill,guide,read('README.md')]) assert.ok(doc.includes(endpoint));
+  for(const doc of [skill,guide]) {
+    const metadata=JSON.parse(doc.split('```json\n')[1].split('\n```')[0]);
+    assert.deepEqual(metadata,{actor:'k56-y/ats-jobs-hiring-signals',
+      output:{pricing:true,inputSchema:true,outputSchema:true}});
+    assert.ok(doc.includes('https://apify.com/k56-y/ats-jobs-hiring-signals/pricing'));
+  }
+});
+
 test('the examples require separate approvals, bound job output and include startup in estimates', () => {
   const three = JSON.parse(read('career-boards/input.json'));
   assert.deepEqual(three, JSON.parse(read('apify-inputs/ats-jobs-hiring-signals.json')));
@@ -75,7 +86,7 @@ test('the examples require separate approvals, bound job output and include star
   assert.equal(new Set(three.companies).size, three.maxItems);
   const usd = (rows, rate, runs = 1) => '$' + ((50 + rows * rate) * runs / 1e6).toFixed(5);
   for (const [doc, count] of [[skill, 2], [guide, 3]]) {
-    const input = JSON.parse(doc.split('```json\n')[1].split('\n```')[0]);
+    const input = JSON.parse(doc.split('```json\n')[2].split('\n```')[0]);
     assert.deepEqual(input, {companies:['ashby:openai'], outputMode:'jobs', maxItems:1});
     for (const fixture of [usd(1,1000), usd(count,5000), usd(count,5000,4), 'explicit approval before every paid run', 'matchedJobs', 'All fields (JSON)']) {
       assert.ok(doc.includes(fixture), fixture);

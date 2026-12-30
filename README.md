@@ -195,9 +195,10 @@ Use Streamable HTTP. The following endpoints support read-only tools. Start with
 | https://mcp-site-audit.qdtns53.workers.dev/mcp | `preview_link_audit` | `{"url":"https://example.com/"}` |
 | https://mcp-company-intel.qdtns53.workers.dev/mcp | `resolve_company` | `{"q":"7203"}` |
 | https://mcp-stat-revisions.qdtns53.workers.dev/mcp | `check_citations` | [Two public citations](japan-tourism-revisions/citations.json) |
+| https://mcp.apify.com/?tools=fetch-actor-details | `fetch-actor-details` | [Check job data prices and fields without an Apify token](career-boards/#check-prices-in-an-mcp-client) |
 
 Review the relevant SKILL.md before copying its directory to a compatible agent's skills folder. Each skill can also be read as a plain checklist.
 
 ## Costs and disclosure
 
-I operate the linked MCP services. The eleven tools in the quote reader cost 0.01–0.05 USDC per paid report on Base, except for the 0.50 USDC page comparison. Japan tourism checks use a separate free MCP endpoint. The optional HTTP report costs 0.10 USDC per batch with confirmed changes. Inspect the quote and authorize each purchase separately. The example script cannot sign or pay. The hosted calculator includes a labeled GPU rental referral link that may earn me a commission.
+Apify operates its MCP server. I publish the jobs Actor and earn from eligible paid usage. I operate the other MCP services in the table. The eleven tools in the quote reader cost 0.01–0.05 USDC per paid report on Base, except for the 0.50 USDC page comparison. Japan tourism checks use a separate free MCP endpoint. The optional HTTP report costs 0.10 USDC per batch with confirmed changes. Inspect the quote and authorize each purchase separately. The example script cannot sign or pay. The hosted calculator includes a labeled GPU rental referral link that may earn me a commission.

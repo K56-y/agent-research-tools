@@ -4,6 +4,16 @@ Open two Apify examples without signing in. [Compare AI company hiring](https://
 
 **Try a comparison for free.** Download the [Dec 25](../skills/compare-ai-hiring/baseline-2026-12-25.json) and [Dec 30](../skills/compare-ai-hiring/baseline-2026-12-30.json) JSON files. In [Compare company totals](https://x402-hub.qdtns53.workers.dev/en/ai-hiring-tracker/?via=github#changes), select both files in date order. The same 16 boards went from 4,146 to 4,109 listings in December 2026. Databricks fell by 34 and Scale AI rose by 6. These figures measure listings. They cannot tell you how many people were hired.
 
+## Check prices in an MCP client
+
+Use Streamable HTTP with `https://mcp.apify.com/?tools=fetch-actor-details`. This [read-only connection](https://docs.apify.com/mcp) needs no token and has no run tool. Ask for `fetch-actor-details` with just the public Actor name and the fields below. Keep board IDs, filters and job files local.
+
+```json
+{"actor":"k56-y/ats-jobs-hiring-signals","output":{"pricing":true,"inputSchema":true,"outputSchema":true}}
+```
+
+Check the plan you use against [current event prices](https://apify.com/k56-y/ats-jobs-hiring-signals/pricing). An anonymous lookup defaults to Free. A quote for three companies covers three summary rows plus one start unit at up to 1 GB. For example, on Dec 30, 2026, the Free estimate was **$0.01505** and the Starter estimate was **$0.01355**. [Try your own list](https://x402-hub.qdtns53.workers.dev/en/ai-hiring-tracker/?via=github#refresh). Stop if pricing or the tool is unavailable.
+
 ## Try one job
 
 We publish the [paid Apify Jobs Scraper](https://apify.com/k56-y/ats-jobs-hiring-signals) and earn from eligible paid usage. Replace the whole **Input** in JSON mode. Show the input, current pricing and spending limit, then get **explicit approval before every paid run**, including retries. Copying alone is free.

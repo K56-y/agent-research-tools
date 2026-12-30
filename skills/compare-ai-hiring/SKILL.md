@@ -22,6 +22,14 @@ For a segment, choose one of `remote`, `ml`, `infrastructure`, `sales`, `tokyo`,
 
 ## Inspect or refresh
 
+For a quote, use only `fetch-actor-details` on the [read-only Apify MCP connection](https://docs.apify.com/mcp) at `https://mcp.apify.com/?tools=fetch-actor-details`. It needs no token. Send only these arguments.
+
+```json
+{"actor":"k56-y/ats-jobs-hiring-signals","output":{"pricing":true,"inputSchema":true,"outputSchema":true}}
+```
+
+Keep the user's company list and filters local. Match the requested plan against [the price table](https://apify.com/k56-y/ats-jobs-hiring-signals/pricing). An anonymous Free tier does not identify the user's plan. Calculate row charges plus startup. If prices are unverifiable, stop. The quote connection cannot run jobs.
+
 Offer the free [board selector](https://x402-hub.qdtns53.workers.dev/en/ai-hiring-tracker/?via=skill) or public examples for [AI employer counts](https://apify.com/k56-y/ats-jobs-hiring-signals/examples/compare-ai-company-hiring) and [remote fintech jobs](https://apify.com/k56-y/ats-jobs-hiring-signals/examples/find-remote-fintech-jobs).
 
 We earn from eligible [paid Actor runs](https://apify.com/k56-y/ats-jobs-hiring-signals). Show the exact input, current rates, estimate and separate spending limit. **Wait for explicit approval before every paid run**. Never schedule or retry automatically.
