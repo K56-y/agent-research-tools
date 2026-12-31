@@ -18,19 +18,22 @@ Use npm lockfile v2 or v3 up to 10 MB. Omit `--prod` to include development depe
 
 ## Try an offline estimate
 
-The fictional fixture uses two public versions and deliberately omits one license label. Run only local commands for this demo. No purchase is needed.
+The fictional lockfile omits the license label for `lodash@4.17.21`. Run the first command to locate the gap, the second to preview a single report and the third to compare batch pricing. Keep this demo offline.
 
 ```sh
 node scripts/scan.mjs fixtures/demo-lock.json
-node scripts/scan.mjs fixtures/demo-lock.json --plan --pick=react@18.3.1
+node scripts/scan.mjs fixtures/demo-lock.json --plan --pick=lodash@4.17.21
 node scripts/scan.mjs fixtures/demo-lock.json --plan --pick=react@18.3.1 --pick=lodash@4.17.21
 ```
 
-For a user-selected file, preview only explicitly requested public pairs. One distinct version selects `audit_package_health` at an estimated 0.01 USDC. Two to 50 select `audit_dependencies_batch` at 0.02 USDC total on Base. Partial batch results cost the full price. Review `summary.notFound` and coverage notes. Without `--plan`, `--pick` still prints batch input even for one version.
+For a user-selected file, preview only explicitly requested public pairs. Keep `--plan` when comparing options. Without it, `--pick` prints batch input even for a single version.
+
+- **One version.** For 0.01 USDC, `audit_package_health` adds license evidence, maintenance history and deprecation status where available. Check `license`, `maintenance.lastReleaseAt` and `unavailable` before drawing conclusions.
+- **Two to 50.** For 0.02 USDC total, `audit_dependencies_batch` prioritizes advisory actions and license warnings. Partial results cost the full price. Review `summary.notFound` and coverage notes.
 
 ## Stop after preview
 
-All commands are offline. The [browser checker](https://mcp-oss-audit.qdtns53.workers.dev/npm-license-checker/?via=skill) is optional. We operate [OSS Audit MCP](https://mcp-oss-audit.qdtns53.workers.dev/). Its separate free `quick_vuln_check` also shares input externally.
+All commands are offline. The [browser checker](https://mcp-oss-audit.qdtns53.workers.dev/npm-license-checker/?via=skill) is optional. We operate [OSS Audit MCP](https://mcp-oss-audit.qdtns53.workers.dev/) and earn USDC from paid reports. For known advisories alone, `quick_vuln_check` is free and shares the selected package externally. Get permission first.
 
 1. Default to local results. A matching npm tarball URL cannot prove a package is public. Keep private, scoped, aliased, unknown and conflicting sources local. Never share secrets, paths, registry URLs, the full inventory or lockfile.
 2. Only if requested, show the exact `input` and obtain explicit permission to disclose it to the service and its providers. Disable automatic payments. Request an unsigned quote without payment metadata. Stop if unsupported.

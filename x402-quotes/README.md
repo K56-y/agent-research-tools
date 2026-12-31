@@ -62,9 +62,14 @@ Run `node --test quotes.test.mjs` after installation for the offline tests. They
 
 ## Choose a free example
 
+For the commands below, add `--preview` to inspect the exact request offline. Omitting that flag sends a fixed public example for a live price check. Never pay for a sample.
+
 | What do you want to check? | Preview in a browser | Unsigned price check from this directory |
 |---|---|---|
 | Did a release fix a broken link? | [Compare two sample reports](https://mcp-site-audit.qdtns53.workers.dev/link-check-ci/?via=github#repair-example) | `node quote.mjs audit_links_and_schema` |
+| Which filing should I cite? | [Find the issuer](https://mcp-company-intel.qdtns53.workers.dev/edinet-code-cik-lookup/?via=github) · [Read filing coverage and charges](../skills/find-company-filings/SKILL.md#choose-one-report) | `node quote.mjs get_company_filings` |
+| How did revenue change? | [Compare two annual periods for Apple](https://mcp-company-intel.qdtns53.workers.dev/api/sample/us.csv) | `node quote.mjs get_us_financial_summary` |
+| What if my npm lockfile lacks a license label? | [Check the file locally](https://mcp-oss-audit.qdtns53.workers.dev/npm-license-checker/?via=github) · [See what a package report adds](../skills/inventory-npm-licenses/SKILL.md#try-an-offline-estimate) | `node quote.mjs audit_package_health` |
 | Do multiple pages declare the same canonical URL? | [View a client report](https://mcp-site-audit.qdtns53.workers.dev/agency/?via=github#sample) | `node quote.mjs audit_portfolio` |
 | Which domain names should I check? | [Preview 12 suggestions](https://mcp-domain-intel.qdtns53.workers.dev/company?via=github) or [check one .com](https://mcp-domain-intel.qdtns53.workers.dev/com?via=github) | `node quote.mjs check_company_domains` |
 
@@ -83,14 +88,14 @@ The second command sends a fixed public example and displays the current recipie
 
 [Open a fictional fix list](https://mcp-site-audit.qdtns53.workers.dev/client-link-report/?via=github#first-check). Two links point to the same missing page. Look near HTML lines 42 and 128. The 429 response stays unverified. Choose **Use saved reports** to print a fix list from one `audit_links_and_schema` JSON. Your files stay in the browser.
 
-To try the same case offline, save and inspect [link-diff.mjs](https://mcp-site-audit.qdtns53.workers.dev/link-diff.mjs) in this repository’s `x402-quotes/` directory. Run these commands there with Node.js 20+ and the [bundled examples](../skills/link-audit/examples/). No packages or wallet are needed.
+To try the same case offline, inspect the [bundled script](../skills/link-audit/scripts/link-diff.mjs) and run these commands separately from `x402-quotes/` with Node.js 20+. No packages or wallet are needed.
 
 ```sh
-node link-diff.mjs --review ../skills/link-audit/examples/links.json
-node link-diff.mjs ../skills/link-audit/examples/links.json ../skills/link-audit/examples/links-after.json
+node ../skills/link-audit/scripts/link-diff.mjs --summary --review ../skills/link-audit/examples/links.json
+node ../skills/link-audit/scripts/link-diff.mjs --summary ../skills/link-audit/examples/links.json ../skills/link-audit/examples/links-after.json
 ```
 
-The first command returns `FAIL` (exit 1) for the 404 and invalid JSON-LD. The [before and after comparison](https://mcp-site-audit.qdtns53.workers.dev/client-link-report/?via=github#repair-example) returns `PASS` (exit 0) with one restored destination. Keep real CLI output private because it includes full URLs.
+The first command returns `FAIL` (exit 1) for the 404 and invalid JSON-LD. The [before and after comparison](https://mcp-site-audit.qdtns53.workers.dev/client-link-report/?via=github#repair-example) returns `PASS` (exit 0) with one restored destination. Keep full reports private. Without `--summary`, the CLI includes full URLs.
 
 To verify a repair, compare reports for the same page in chronological order. A fresh check covers up to 40 links in the server HTML for 0.01 USDC. Two separately approved scans cost 0.02 USDC total.
 

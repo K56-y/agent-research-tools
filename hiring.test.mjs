@@ -78,6 +78,27 @@ test('the quote uses one public metadata tool without any employer input or cred
   }
 });
 
+test('the two-board salary example reproduces the dated CSV and caps output at two summaries', () => {
+  const rows = snapshot('2026-12-30.csv');
+  const companies = ['ashby:openai', 'greenhouse:anthropic'];
+  const price = '$' + ((50 + 5000 * companies.length) / 1e6).toFixed(5);
+  for (const doc of [guide, skill]) {
+    const inputs = [...doc.matchAll(/```json\n([^\n]+)\n```/g)].map(m => JSON.parse(m[1]));
+    assert.deepEqual(inputs.filter(i => i.outputMode === 'companies'), [
+      { companies, outputMode: 'companies', maxItems: companies.length }
+    ]);
+    for (const board of companies) {
+      const row = rows.find(r => r.board === board);
+      const share = (100 * Number(row.with_salary) / Number(row.listings)).toFixed(1);
+      assert.ok(doc.includes(row.with_salary + ' of ' + row.listings));
+      assert.ok(doc.includes(share + '%'));
+    }
+    assert.ok(doc.includes(price) && doc.includes('jobsWithSalary') && doc.includes('openJobs'));
+  }
+  const readme = read('README.md');
+  assert.ok(readme.includes(price) && readme.includes('career-boards/#compare-two-employers'));
+});
+
 test('the examples require separate approvals, bound job output and include startup in estimates', () => {
   const three = JSON.parse(read('career-boards/input.json'));
   assert.deepEqual(three, JSON.parse(read('apify-inputs/ats-jobs-hiring-signals.json')));

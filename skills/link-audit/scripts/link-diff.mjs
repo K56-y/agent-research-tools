@@ -102,6 +102,35 @@ const positive=n=>Number.isSafeInteger(n)&&n>0&&n<=3*1024*1024;
 function legacyExcerpt(report){
  return report.coverage.htmlTruncated===false&&report.fragments?.reason==='incomplete_html';
 }
+const precedes=(a,b)=>a.line<b.line||(a.line===b.line&&a.column<b.column);
+// A saved report is untrusted. Require one matching issue and step, including
+// their opening tag and comma coordinates. Do not copy action text or markup.
+function syntaxEvidence(report,visible,locations,ordered){
+ const {schema,nextSteps}=report;
+ if(report.coverage.htmlTruncated!==false||!positive(schema.jsonLdBlocks)||
+    !Array.isArray(nextSteps)||!visible.some(i=>i.syntaxHint))return {};
+ function unique(rows,key){
+  const byField=new Map();
+  for(const row of rows){
+   const field=row?.[key];
+   if(typeof field==='string'&&field.startsWith('json-ld['))byField.set(field,byField.has(field)?null:row);
+  }
+  return byField;
+ }
+ const issues=unique(schema.issues,'field'),steps=unique(nextSteps,'target');
+ const following=new Map(ordered.map((p,i)=>[p.block,ordered[i+1]]));
+ const hints=visible.map((issue,i)=>{
+  const open=locations[i],{field,severity,syntaxHint:hint}=issue;
+  if(!open||severity!=='error'||field!=='json-ld['+(open.block-1)+']'||issues.get(field)!==issue||
+     !issue.issue.startsWith('Invalid JSON')||hint?.kind!=='trailing_comma'||!positive(hint.line)||!positive(hint.column))return null;
+  const step=steps.get(field),tag=step?.location,other=step?.syntaxHint,next=following.get(open.block);
+  if(step?.priority!==2||tag?.block!==open.block||tag.line!==open.line||tag.column!==open.column||
+     other?.kind!==hint.kind||other.line!==hint.line||other.column!==hint.column||
+     !precedes(open,hint)||(next&&!precedes(hint,next)))return null;
+  return {kind:'trailing_comma',line:hint.line,column:hint.column};
+ });
+ return hints.some(Boolean)?{findingSyntaxHints:hints}:{};
+}
 // Keep positions out of comparison keys. This optional array follows the
 // non-info findings of one snapshot, never the previous scan or sorted steps.
 function findingEvidence(report){
@@ -124,17 +153,17 @@ function findingEvidence(report){
   }else blocks.set(block,{block,line,column});
   return block;
  }
- const ids=issues.filter(i=>i.severity!=='info').map(i=>record(i.field,i.location));
+ const visible=issues.filter(i=>i.severity!=='info');
+ const ids=visible.map(i=>record(i.field,i.location));
  // Hidden findings and steps can invalidate a visible block's position.
  // Neither may supply a missing position or add a finding to this report.
  for(const issue of issues)if(issue.severity==='info')record(issue.field,issue.location,true);
  if(Array.isArray(nextSteps))for(const step of nextSteps)record(step?.target,step?.location,true);
  const ordered=[...blocks.values()].filter(Boolean).sort((a,b)=>a.block-b.block);
- for(let i=1;i<ordered.length;i++){
-  const a=ordered[i-1],b=ordered[i];
-  if(a.line>b.line||(a.line===b.line&&a.column>=b.column))return {};
- }
- return ordered.length?{findingLocations:ids.map(id=>blocks.get(id)??null)}:{};
+ if(!ordered.length)return {};
+ for(let i=1;i<ordered.length;i++)if(!precedes(ordered[i-1],ordered[i]))return {};
+ const findingLocations=ids.map(id=>blocks.get(id)??null);
+ return {findingLocations,...syntaxEvidence(report,visible,findingLocations,ordered)};
 }
 function sourceEvidence(source){
  if(!positive(source?.occurrences)||!Array.isArray(source.locations)||

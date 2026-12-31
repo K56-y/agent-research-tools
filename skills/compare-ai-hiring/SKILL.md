@@ -40,6 +40,14 @@ We earn from eligible [paid Actor runs](https://apify.com/k56-y/ats-jobs-hiring-
 
 This caps the entire run at one job. Estimated Free plan cost is **$0.00105** with one $0.00005 start unit and one $0.001 job. Startup may apply even at zero results.
 
+For **two employer summaries**, first try the [Dec 30 CSV](2026-12-30.csv) offline. A minimum or maximum salary appeared in 653 of 875 OpenAI listings (**74.6%**) and 644 of 735 Anthropic listings (**87.6%**). To refresh that comparison, replace the entire input with the following.
+
+```json
+{"companies":["ashby:openai","greenhouse:anthropic"],"outputMode":"companies","maxItems":2}
+```
+
+For a separately approved refresh, divide each board's `jobsWithSalary` by `openJobs`. Both totals cover the whole board even with filters. A missing board or zero denominator gives an unknown percentage.
+
 - **Filtered counts.** Use `companies` mode and one summary per board. Apply the chosen filter. `matchedJobs` counts matches before job limits and history. `openJobs` covers the whole board. Older exports can lack `matchedJobs`. Each returned summary costs $0.005 even at zero matches.
 - **Weekly comparison.** Repeat the same input only after fresh approval. Two summaries plus one start unit cost **$0.01005** per run, **$0.04020** over four runs. Save **All fields (JSON)**. The [free company comparison](https://x402-hub.qdtns53.workers.dev/en/ai-hiring-tracker/?via=skill#changes) uses `openJobs` by default. Compare `matchedJobs` only with two exports using identical filters. Never substitute zero or `openJobs` for a missing match count.
 - **Unseen listings.** In jobs mode, `onlyNewJobs:true` skips previously delivered IDs for that board. Existing jobs may appear on the first run. Filtered, capped or reopened listings can appear later. Shared history can affect other tasks.

@@ -39,7 +39,12 @@
         "line": 10,
         "column": 1
       },
-      "action": "Invalid JSON: check quotes, commas and closing brackets in this JSON-LD block.",
+      "syntaxHint": {
+        "kind": "trailing_comma",
+        "line": 13,
+        "column": 64
+      },
+      "action": "Remove the trailing comma at line 13, column 64 in the fetched HTML (1-based lines and UTF-16 columns).",
       "verify": "Inspect the published HTML and validate the edited tags."
     },
     {
@@ -226,6 +231,12 @@
         "severity": "error",
         "field": "json-ld[0]",
         "issue": "Invalid JSON: check quotes, commas and closing brackets in this JSON-LD block.",
+        "syntaxHint": {
+          "kind": "trailing_comma",
+          "line": 13,
+          "column": 64
+        },
+        "fix": "Remove the trailing comma before the closing brace or bracket.",
         "location": {
           "block": 1,
           "line": 10,

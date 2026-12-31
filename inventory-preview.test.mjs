@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {spawnSync} from 'node:child_process';
 import {inventory,auditPlan} from './skills/inventory-npm-licenses/scripts/inventory.mjs';
@@ -25,6 +26,18 @@ test('demo shows one missing label and preserves free CSV and legacy batch JSON'
   assert.match(run('--csv').stdout,/react.*MIT/);
   assert.deepEqual(read(one),{packages:[react]});
   assert.deepEqual(read('--prod',one,two),{packages:[lodash,react]});
+});
+
+test('the single public pick in both guides covers the missing demo label',()=>{
+  const missing = read().rows.find(row=>row.status==='Missing');
+  const flag = '--pick='+missing.name+'@'+missing.version;
+  for(const path of ['README.md','skills/inventory-npm-licenses/SKILL.md']){
+    const guide = readFileSync(new URL(path,import.meta.url),'utf8');
+    assert.ok(guide.includes('node scripts/scan.mjs fixtures/demo-lock.json --plan '+flag+'\n'));
+  }
+  const plan = read('--plan',flag);
+  assert.equal(plan.tool,'audit_package_health');
+  assert.deepEqual(plan.input,lodash);
 });
 
 test('one distinct pick previews only single-tool input at the lower price',()=>{
