@@ -92,19 +92,20 @@ For company identifiers, run `codex mcp add company-intel --url https://mcp-comp
 
 ## Use in Claude without a terminal
 
-[Get the DNS change and link repair ZIPs with checksums](https://github.com/K56-y/agent-research-tools/releases/tag/audit-skills-v1.4.0). Each includes a guide, two fictional examples and a standalone Node.js 20+ script. Review the files first. The examples also work by reading the saved JSON without running code.
+[Research Kit 1.5.0](https://github.com/K56-y/agent-research-tools/releases/tag/skills-v1.5.0) · [SHA256SUMS.txt](https://github.com/K56-y/agent-research-tools/releases/download/skills-v1.5.0/SHA256SUMS.txt) · [Free browser examples](https://x402-hub.qdtns53.workers.dev/en/research-tools/?via=github)
 
-[Earlier Site Audit and crawler ZIPs](https://github.com/K56-y/agent-research-tools/releases/tag/audit-skills-v1.1.1) · [npm license inventory ZIP, demo and checksum](https://github.com/K56-y/agent-research-tools/releases/tag/inventory-skill-v1.2.0) · [Original seven skill ZIPs](https://github.com/K56-y/agent-research-tools/releases/tag/skills-v1.0.0) · [Free examples](https://x402-hub.qdtns53.workers.dev/en/research-tools/?via=github)
+| Download one skill | Try offline with the included files |
+|---|---|
+| [compare-ai-hiring.zip](https://github.com/K56-y/agent-research-tools/releases/download/skills-v1.5.0/compare-ai-hiring.zip) | Compare salary coverage for two employers in the Dec 30 CSV. |
+| [find-company-filings.zip](https://github.com/K56-y/agent-research-tools/releases/download/skills-v1.5.0/find-company-filings.zip) | Choose between a filing and a financial summary in a fictional example and compare prices. |
+| [inventory-npm-licenses.zip](https://github.com/K56-y/agent-research-tools/releases/download/skills-v1.5.0/inventory-npm-licenses.zip) | Find the missing license label in the demo lockfile. |
+| [link-audit.zip](https://github.com/K56-y/agent-research-tools/releases/download/skills-v1.5.0/link-audit.zip) | Compare fictional reports to identify a repaired link and a corrected JSON-LD error. |
 
-For a two-minute example, start with **link-audit.zip**. It includes fictional before and after reports. Ask the assistant to compare the bundled examples without opening a website, then explain which repairs are still unverified. No external scan, API key or wallet is needed for the example.
+Review the files first. You can read the examples locally or [upload one skill ZIP to Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude). Ask it to use only the bundled files and stop after the example. Each paid call or Apify run requires separate approval.
 
-Choose **dns-change-review.zip** to review a fictional website migration. The two mail servers are still present. Which one is preferred now? Check the MX priorities offline before considering a fresh lookup.
+Earlier releases include [DNS migration and link repair v1.4.0](https://github.com/K56-y/agent-research-tools/releases/tag/audit-skills-v1.4.0), [npm inventory v1.2.0](https://github.com/K56-y/agent-research-tools/releases/tag/inventory-skill-v1.2.0), [Site Audit and crawler checks v1.1.1](https://github.com/K56-y/agent-research-tools/releases/tag/audit-skills-v1.1.1) and the [original seven skills v1.0.0](https://github.com/K56-y/agent-research-tools/releases/tag/skills-v1.0.0).
 
-Choose **check-ai-crawlers.zip** to inspect a public page's crawler rules. Confirm the site first. This lookup sends the public URL to Site Audit. If the policy is uncertain, review the page URL and rerun the free check before considering an order.
-
-See [Claude’s skill upload instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude) for the options enabled in your workspace. Select one skill ZIP, still compressed. Skip the automatic source archives. Hosted lookups need network access.
-
-### Try both from the repository root
+### Try the DNS and link examples from the repository root
 
 No installation, credentials or live requests are needed. Use Node.js 20 or later. Run each command separately.
 
